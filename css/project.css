@@ -1,0 +1,296 @@
+/* =============================================================================
+   PROJECT.CSS — Shared layout for all individual project pages
+   Structured with comments indicating placement; styles filled in per project.
+   ============================================================================= */
+
+/* =============================================================================
+   PAGE WRAPPER
+   Controls max-width, centering, overall page background, and base font
+   ============================================================================= */
+
+.project-page {
+  background-color: #f8f6f2;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+}
+
+/* =============================================================================
+   NAVIGATION — Back button / breadcrumb
+   Positioned top-left; fixed or absolute; minimal, non-intrusive
+   ============================================================================= */
+
+.project-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 22px 40px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    to bottom,
+    rgba(248, 246, 242, 0.95) 0%,
+    transparent 100%
+  );
+}
+
+.back-link {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.back-link:hover {
+  color: var(--color-ink);
+}
+
+/* =============================================================================
+   HERO SECTION
+   Full-bleed cover image: 70vh on desktop, 50vh on mobile.
+   Meta tag sits at bottom-left over the image via absolute positioning.
+   ============================================================================= */
+
+.project-hero {
+  /* Uncomment and fill in: */
+  /* position: relative; */
+  /* height: 70vh; */
+  /* overflow: hidden; */
+}
+
+.hero-image {
+  /* position: absolute; inset: 0; */
+  /* img: width 100%, height 100%, object-fit: cover */
+}
+
+.hero-meta {
+  /* position: absolute; bottom: 28px; left: 40px; */
+  /* .tag on white/semi-transparent background */
+}
+
+/* =============================================================================
+   PROJECT HEADER
+   Title + intro paragraph — generous top margin, constrained line length.
+   Centered or left-aligned depending on project.
+   ============================================================================= */
+
+.project-header {
+  /* max-width: ~760px; margin: 0 auto; padding: var(--space-xl) var(--space-lg); */
+}
+
+.project-title {
+  /* font-family: var(--font-title); */
+  /* font-size: clamp(2.5rem, 6vw, 4.5rem); */
+  /* font-weight: 300; */
+  /* letter-spacing: -0.02em; */
+  /* color: var(--color-ink); */
+}
+
+.project-intro {
+  /* font-size: 1.1rem; */
+  /* font-weight: 300; */
+  /* line-height: 1.75; */
+  /* color: var(--color-ink-muted); */
+  /* margin-top: var(--space-md); */
+  /* max-width: 56ch; */
+}
+
+/* =============================================================================
+   PROJECT CONTENT
+   Main article body — constrained width (~720px), comfortable reading
+   ============================================================================= */
+
+.project-content {
+  /* max-width: 760px; */
+  /* margin: 0 auto; */
+  /* padding: 0 var(--space-lg) var(--space-2xl); */
+}
+
+.project-section {
+  /* margin-top: var(--space-xl); */
+  /* Scroll animation: opacity + translateY transition, triggered by .is-visible */
+}
+
+.section-heading {
+  /* font-family: var(--font-ui); */
+  /* font-size: 10px; font-weight: 400; */
+  /* letter-spacing: 0.22em; text-transform: uppercase; */
+  /* color: var(--color-ink-faint); */
+  /* margin-bottom: var(--space-md); */
+}
+
+.section-body p {
+  /* font-size: 1rem; */
+  /* line-height: 1.82; */
+  /* font-weight: 300; */
+  /* color: var(--color-ink); */
+  /* max-width: 62ch; */
+}
+
+.section-body p + p {
+  /* margin-top: var(--space-md); */
+}
+
+/* =============================================================================
+   MEDIA BLOCKS
+   Full-width images, image grids, captions within project pages
+   ============================================================================= */
+
+.media-block {
+  /* margin: var(--space-xl) 0; */
+  /* Can be full-width (ignore content max-width) via negative margin trick */
+}
+
+.media-block img {
+  /* width: 100%; height: auto; */
+  /* filter: grayscale(10%) brightness(1.02); */
+}
+
+.media-caption {
+  /* font-size: 11px; */
+  /* color: var(--color-ink-faint); */
+  /* margin-top: var(--space-sm); */
+  /* letter-spacing: 0.06em; */
+}
+
+/* =============================================================================
+   FOOTER — Return link / next project navigation
+   ============================================================================= */
+
+.project-footer {
+  /* padding: var(--space-xl) var(--space-lg); */
+  /* border-top: 1px solid rgba(0,0,0,0.08); */
+  /* display: flex; justify-content: space-between; align-items: center; */
+}
+
+/* =============================================================================
+   SCROLL ANIMATION STATES
+   Initial hidden state set here; .is-visible added by scroll-animations.js
+   ============================================================================= */
+
+/* [data-scroll] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+[data-scroll].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+} */
+
+/* =============================================================================
+   MINIMAL FUNCTIONAL STYLES
+   These make project pages readable before full styling is applied
+   ============================================================================= */
+
+.project-page .project-nav {
+  padding: 22px 40px;
+}
+
+.project-page body,
+.project-page {
+  font-family: var(--font-ui);
+  font-weight: 300;
+  color: var(--color-ink);
+}
+
+/* Minimal hero */
+.project-hero {
+  position: relative;
+  height: 65vh;
+  overflow: hidden;
+  background: #e8e4dc;
+}
+
+.project-hero .hero-image {
+  position: absolute;
+  inset: 0;
+}
+
+.project-hero .hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(15%) brightness(1.02) contrast(1.04);
+}
+
+.project-hero .hero-meta {
+  position: absolute;
+  bottom: 30px;
+  left: 44px;
+}
+
+/* Minimal header */
+.project-header {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 64px 40px 16px;
+}
+
+.project-title {
+  font-family: var(--font-title);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  line-height: 1.1;
+}
+
+.project-intro {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--color-ink-muted);
+  margin-top: 20px;
+  max-width: 58ch;
+}
+
+/* Minimal content */
+.project-content {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 48px 40px 120px;
+}
+
+.project-section {
+  margin-top: 56px;
+}
+
+.section-heading {
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+  margin-bottom: 18px;
+}
+
+.section-body p {
+  font-size: 1rem;
+  line-height: 1.82;
+  font-weight: 300;
+  color: var(--color-ink);
+  max-width: 62ch;
+}
+
+.section-body p + p {
+  margin-top: 18px;
+}
+
+/* Footer */
+.project-footer {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px 40px 60px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}

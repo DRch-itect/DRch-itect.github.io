@@ -1,0 +1,454 @@
+/* =============================================================================
+   CORKBOARD.CSS — Main board, pinned cards, thumbtacks, paper types
+   ============================================================================= */
+
+/* =============================================================================
+   CORKBOARD SURFACE
+   Layered radial gradients simulate cork grain: fibrous tan background,
+   scattered lighter cell blobs, darker shadow areas between cells, and
+   small dark knot-spots. A fine repeating horizontal line adds fiber texture.
+   ============================================================================= */
+
+.corkboard {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  /* Base cork tone */
+  background-color: #b89565;
+
+  background-image:
+    /* ── Lighter grain cell blobs ──────────────────────────────────── */
+    radial-gradient(ellipse 140px 75px at  7% 10%, rgba(215, 188, 142, 0.62) 0%, transparent 100%),
+    radial-gradient(ellipse  95px 145px at 90%  6%, rgba(198, 166, 112, 0.50) 0%, transparent 100%),
+    radial-gradient(ellipse 190px  88px at 50% 24%, rgba(222, 194, 150, 0.44) 0%, transparent 100%),
+    radial-gradient(ellipse 148px 175px at 20% 52%, rgba(202, 172, 120, 0.52) 0%, transparent 100%),
+    radial-gradient(ellipse 105px 138px at 76% 44%, rgba(192, 160, 106, 0.50) 0%, transparent 100%),
+    radial-gradient(ellipse 165px  72px at 38% 80%, rgba(212, 180, 130, 0.46) 0%, transparent 100%),
+    radial-gradient(ellipse 125px 155px at 64% 88%, rgba(190, 158, 104, 0.42) 0%, transparent 100%),
+    radial-gradient(ellipse  88px 118px at 44% 66%, rgba(206, 176, 124, 0.50) 0%, transparent 100%),
+    radial-gradient(ellipse 155px  70px at 12% 38%, rgba(200, 170, 118, 0.40) 0%, transparent 100%),
+    radial-gradient(ellipse 108px 148px at 84% 38%, rgba(186, 154, 100, 0.44) 0%, transparent 100%),
+
+    /* ── Darker shadow blobs (between cells) ────────────────────────── */
+    radial-gradient(ellipse  98px  52px at 22% 18%, rgba(148, 110, 62, 0.46) 0%, transparent 100%),
+    radial-gradient(ellipse  78px 108px at 68% 22%, rgba(138, 104, 58, 0.40) 0%, transparent 100%),
+    radial-gradient(ellipse 125px  60px at 46% 46%, rgba(142, 108, 60, 0.44) 0%, transparent 100%),
+    radial-gradient(ellipse  88px 118px at  8% 70%, rgba(136, 100, 56, 0.40) 0%, transparent 100%),
+    radial-gradient(ellipse 112px  58px at 86% 76%, rgba(150, 114, 65, 0.44) 0%, transparent 100%),
+    radial-gradient(ellipse  95px  75px at 58% 14%, rgba(144, 108, 62, 0.38) 0%, transparent 100%),
+    radial-gradient(ellipse  80px 100px at 30% 90%, rgba(140, 106, 60, 0.40) 0%, transparent 100%),
+
+    /* ── Knot / spot details ─────────────────────────────────────────── */
+    radial-gradient(circle 13px at 16%  8%, rgba(92,  60, 26, 0.40) 0%, transparent 100%),
+    radial-gradient(circle  9px at 61% 13%, rgba(86,  56, 24, 0.35) 0%, transparent 100%),
+    radial-gradient(circle 16px at 36% 36%, rgba(96,  66, 28, 0.30) 0%, transparent 100%),
+    radial-gradient(circle 11px at 79% 50%, rgba(90,  62, 26, 0.35) 0%, transparent 100%),
+    radial-gradient(circle  7px at 26% 62%, rgba(96,  64, 28, 0.38) 0%, transparent 100%),
+    radial-gradient(circle 14px at 54% 75%, rgba(84,  54, 22, 0.32) 0%, transparent 100%),
+    radial-gradient(circle  8px at 73% 84%, rgba(92,  62, 28, 0.34) 0%, transparent 100%),
+    radial-gradient(circle 12px at  4% 92%, rgba(88,  58, 25, 0.36) 0%, transparent 100%),
+    radial-gradient(circle  6px at 94% 28%, rgba(94,  64, 28, 0.33) 0%, transparent 100%),
+
+    /* ── Horizontal fiber grain ─────────────────────────────────────── */
+    repeating-linear-gradient(
+      90deg,
+      transparent        0px,  transparent        3px,
+      rgba(0,0,0,0.014)  3px,  rgba(0,0,0,0.014)  4px,
+      transparent        4px,  transparent        8px,
+      rgba(255,255,255,0.012) 8px, rgba(255,255,255,0.012) 9px
+    ),
+
+    /* ── Subtle cross-grain ─────────────────────────────────────────── */
+    repeating-linear-gradient(
+      180deg,
+      transparent       0px, transparent       12px,
+      rgba(0,0,0,0.007) 12px, rgba(0,0,0,0.007) 13px
+    );
+}
+
+/* Edge vignette — fixed so it doesn't scroll away */
+.corkboard::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 72% 68% at 50% 50%,
+    transparent    0%,
+    rgba(0,0,0,0.07) 60%,
+    rgba(0,0,0,0.30) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* =============================================================================
+   BOARD HEADER — Architect's nameplate, top of the board
+   ============================================================================= */
+
+.board-header {
+  position: relative;
+  z-index: 10;
+  padding: 38px 64px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  /* Sits above the grid; grid starts below */
+}
+
+.board-header .site-name {
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: rgba(255, 252, 242, 0.90);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.board-header .site-tagline {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 200;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 252, 242, 0.58);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* =============================================================================
+   BOARD GRID — 4-column grid; cards fill it with rotations + offsets
+   ============================================================================= */
+
+.board-grid {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 210px);
+  gap: 64px 44px;
+  justify-content: center;
+  padding: 44px 64px 120px;
+  align-items: start;
+}
+
+/* =============================================================================
+   PIN ASSEMBLY — Anchor wrapper for thumbtack + rotating card unit
+   Carries the drop-shadow filter (follows clip-path torn edges)
+   ============================================================================= */
+
+.pin-assembly {
+  display: block;
+  position: relative;
+  padding-top: 14px;     /* headroom so thumbtack top never clips */
+  filter: var(--shadow-card);
+  transition: filter 0.30s ease, z-index 0s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  /* Default z-index from grid stacking */
+}
+
+.pin-assembly:hover {
+  filter: var(--shadow-card-hover);
+  z-index: 30;
+}
+
+/* Trigger wobble on the card-rotating wrapper */
+.pin-assembly:hover .card-rotating {
+  animation: card-wobble 1.5s ease-in-out infinite;
+}
+
+/* Thumbtack catches light on hover */
+.pin-assembly:hover .thumbtack {
+  filter: brightness(1.18) saturate(1.12);
+}
+
+/* Wobble keyframes — references --rot CSS variable on .card-rotating */
+@keyframes card-wobble {
+  0%   { transform: rotate(var(--rot, 0deg)) translateY(0px); }
+  18%  { transform: rotate(calc(var(--rot, 0deg) + 0.9deg)) translateY(-4px); }
+  38%  { transform: rotate(calc(var(--rot, 0deg) - 0.8deg)) translateY(-6px); }
+  58%  { transform: rotate(calc(var(--rot, 0deg) + 0.65deg)) translateY(-5px); }
+  78%  { transform: rotate(calc(var(--rot, 0deg) - 0.7deg)) translateY(-6px); }
+  92%  { transform: rotate(calc(var(--rot, 0deg) + 0.3deg)) translateY(-3px); }
+  100% { transform: rotate(var(--rot, 0deg)) translateY(0px); }
+}
+
+/* =============================================================================
+   CARD-ROTATING — inner wrapper that handles base rotation + minor offset
+   transform-origin: top center  →  card pivots around the tack point
+   ============================================================================= */
+
+.card-rotating {
+  --rot: 0deg;
+  position: relative;
+  transform: rotate(var(--rot));
+  transform-origin: 50% 0%;  /* pivot at thumbtack */
+}
+
+/* =============================================================================
+   THUMBTACK
+   Glassy resin circle with specular highlight via ::after pseudo-element
+   ============================================================================= */
+
+.thumbtack {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  z-index: 12;
+  transition: filter 0.25s ease;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(0, 0, 0, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+/* Specular highlight — top-left glint */
+.thumbtack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 36% 30%,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(255, 255, 255, 0.28) 28%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+/* ── Thumbtack color variants ─────────────────────────────────────────── */
+
+.thumbtack.rose {
+  background: radial-gradient(circle at 50% 50%,
+    #d49490 0%, #b07870 58%, #8c5e58 100%);
+}
+
+.thumbtack.sage {
+  background: radial-gradient(circle at 50% 50%,
+    #8aba8e 0%, #6e9a72 58%, #527858 100%);
+}
+
+.thumbtack.slate {
+  background: radial-gradient(circle at 50% 50%,
+    #8aaece 0%, #6e90ae 58%, #527090 100%);
+}
+
+.thumbtack.amber {
+  background: radial-gradient(circle at 50% 50%,
+    #d4b66e 0%, #b09450 58%, #887238 100%);
+}
+
+.thumbtack.mauve {
+  background: radial-gradient(circle at 50% 50%,
+    #b89ab8 0%, #9a7e9a 58%, #787078 100%);
+}
+
+.thumbtack.clay {
+  background: radial-gradient(circle at 50% 50%,
+    #b48c78 0%, #987060 58%, #785248 100%);
+}
+
+/* =============================================================================
+   PROJECT CARD — Base card structure
+   ============================================================================= */
+
+.project-card {
+  --rot: 0deg;
+  position: relative;
+  width: 210px;
+  height: 295px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Paper type classes add background + clip-path */
+}
+
+/* Cover image — top 57% */
+.card-image {
+  width: 100%;
+  height: 57%;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(20%) brightness(1.02) contrast(1.04);
+  transition: filter 0.4s ease;
+}
+
+.pin-assembly:hover .card-image img {
+  filter: grayscale(10%) brightness(1.05) contrast(1.06);
+}
+
+/* Text area — bottom ~43% */
+.card-body {
+  flex: 1;
+  padding: 10px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+/* =============================================================================
+   PAPER TYPE 1 — Notebook paper
+   Cream background, blue ruled lines, red left margin, torn bottom edge
+   ============================================================================= */
+
+.paper-notebook {
+  background-color: var(--color-paper-notebook);
+  background-image:
+    /* Red vertical margin line */
+    linear-gradient(
+      90deg,
+      transparent 35px,
+      var(--color-notebook-margin) 35px,
+      var(--color-notebook-margin) 37px,
+      transparent 37px
+    ),
+    /* Blue horizontal ruled lines at 24px pitch */
+    repeating-linear-gradient(
+      transparent       0px,
+      transparent      23px,
+      var(--color-notebook-line) 23px,
+      var(--color-notebook-line) 24px
+    );
+
+  /* Torn bottom edge — irregular polygon along bottom */
+  clip-path: polygon(
+    0%   0%,
+    100% 0%,
+    100% 100%,
+    98%  97%,  96% 100%,  94%  97%,  91% 100%,
+    89%  96%,  87%  99%,  84%  96%,  81%  99%,
+    79%  96%,  76%  99%,  73%  96%,  70%  98%,
+    68%  95%,  65%  98%,  62%  96%,  59%  99%,
+    56%  96%,  53%  98%,  50%  95%,  47%  98%,
+    44%  96%,  41%  99%,  39%  96%,  36% 100%,
+    33%  97%,  30%  99%,  27%  96%,  24%  98%,
+    21%  95%,  18%  98%,  16%  96%,  13%  99%,
+    10%  96%,   7%  98%,   4%  95%,   2%  98%,
+    0%   96%
+  );
+}
+
+/* Subtle left binding warmth */
+.paper-notebook .card-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(200, 100, 80, 0.04) 0%,
+    transparent 40px
+  );
+  pointer-events: none;
+}
+
+/* =============================================================================
+   PAPER TYPE 2 — Plain white paper
+   Clean white, minimal texture, torn top edge
+   ============================================================================= */
+
+.paper-plain {
+  background-color: var(--color-paper-plain);
+
+  /* Torn top edge */
+  clip-path: polygon(
+    0%   4%,   2%   1%,   4%   3%,   7%   0%,   9%   3%,
+    12%  1%,  14%   4%,  17%   1%,  19%   3%,  22%   0%,
+    24%  2%,  27%   4%,  29%   1%,  32%   3%,  35%   0%,
+    37%  2%,  39%   4%,  42%   1%,  44%   3%,  47%   0%,
+    50%  2%,  52%   4%,  55%   1%,  57%   3%,  60%   0%,
+    62%  2%,  65%   4%,  68%   1%,  70%   3%,  73%   0%,
+    75%  2%,  77%   4%,  80%   1%,  83%   3%,  86%   0%,
+    88%  2%,  91%   4%,  94%   1%,  97%   3%, 100%   1%,
+    100% 100%,
+    0%   100%
+  );
+}
+
+/* =============================================================================
+   PAPER TYPE 3 — Architectural trace paper
+   Semi-transparent pale yellow, graph grid lines, cork visible through
+   ============================================================================= */
+
+.paper-trace {
+  background-color: rgba(245, 240, 216, 0.88);
+
+  /* Graph grid: major lines every 20px, minor every 5px */
+  background-image:
+    linear-gradient(var(--color-trace-grid-maj) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-trace-grid-maj) 1px, transparent 1px),
+    linear-gradient(var(--color-trace-grid-min) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-trace-grid-min) 1px, transparent 1px);
+  background-size:
+    20px 20px,
+    20px 20px,
+    5px  5px,
+    5px  5px;
+}
+
+/* Trace paper image: slightly more muted to feel translucent */
+.paper-trace .card-image img {
+  filter: grayscale(30%) brightness(1.04) contrast(0.94) opacity(0.88);
+}
+
+/* =============================================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================================= */
+
+@media (max-width: 1160px) {
+  .board-grid {
+    grid-template-columns: repeat(3, 210px);
+    gap: 60px 44px;
+  }
+}
+
+@media (max-width: 840px) {
+  .board-grid {
+    grid-template-columns: repeat(2, 195px);
+    gap: 54px 36px;
+    padding: 36px 32px 100px;
+  }
+
+  .project-card {
+    width: 195px;
+    height: 274px;
+  }
+
+  .board-header {
+    padding: 28px 36px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .board-grid {
+    grid-template-columns: repeat(2, 160px);
+    gap: 46px 24px;
+    padding: 28px 20px 80px;
+  }
+
+  .project-card {
+    width: 160px;
+    height: 225px;
+  }
+
+  .board-header .site-name {
+    font-size: 12px;
+  }
+}
