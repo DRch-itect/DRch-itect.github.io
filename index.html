@@ -1,641 +1,327 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Architecture & Strategy</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: #2a2a2a;
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            overflow-x: hidden;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Main container */
-        .portfolio-container {
-            position: relative;
-            width: 100%;
-        }
-
-        /* Background image layers */
-        .background-layer {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            opacity: 0;
-            transition: opacity 1.2s ease;
-            z-index: -1;
-        }
-
-        .background-layer.active {
-            opacity: 0.15;
-        }
-
-        .background-layer img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: grayscale(60%) brightness(1.2) contrast(0.8);
-        }
-
-        /* Floating images */
-        .floating-image {
-            position: absolute;
-            opacity: 0;
-            transition: all 1.5s ease;
-            z-index: 0;
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .floating-image.visible {
-            opacity: 0.2;
-        }
-
-        .floating-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: grayscale(70%) brightness(1.1) contrast(0.7);
-        }
-
-        /* Header section */
-        .header {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
-            padding: 80px 60px;
-            position: relative;
-            z-index: 10;
-            background: rgba(248, 249, 250, 0.8);
-            backdrop-filter: blur(10px);
-        }
-
-        .header h1 {
-            font-size: clamp(4rem, 12vw, 8rem);
-            font-weight: 200;
-            letter-spacing: -3px;
-            margin-bottom: 30px;
-            opacity: 0;
-            animation: fadeInUp 1.5s ease forwards 0.5s;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            color: #1a1a1a;
-        }
-
-        .header .subtitle {
-            font-size: clamp(1.4rem, 4vw, 2.2rem);
-            font-weight: 300;
-            color: #555;
-            opacity: 0;
-            animation: fadeInUp 1.5s ease forwards 0.8s;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Project sections */
-        .project-section {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 120px 60px;
-            position: relative;
-            z-index: 10;
-            opacity: 0;
-            transform: translateY(60px);
-            transition: all 1s ease;
-        }
-
-        .project-section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Frosted glass content areas */
-        .content-glass {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            border-radius: 20px;
-            padding: 60px;
-            margin: 20px 0;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        .project-header {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 80px;
-            align-items: center;
-        }
-
-        .project-info h2 {
-            font-size: clamp(3rem, 8vw, 5rem);
-            font-weight: 200;
-            margin-bottom: 40px;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            color: #1a1a1a;
-        }
-
-        .project-info h2:hover {
-            color: #4a4a4a;
-            transform: translateX(10px);
-        }
-
-        .project-meta {
-            font-size: 1.2rem;
-            color: #666;
-            margin-bottom: 40px;
-            font-weight: 300;
-            letter-spacing: 1px;
-        }
-
-        .project-description {
-            font-size: 1.3rem;
-            line-height: 1.9;
-            color: #333;
-            font-weight: 400;
-        }
-
-        /* Animated GIF thumbnails */
-        .thumbnail-container {
-            position: relative;
-            width: 100%;
-            height: 400px;
-            overflow: hidden;
-            border-radius: 15px;
-            cursor: pointer;
-            border: 2px solid rgba(0, 0, 0, 0.15);
-            transition: all 0.5s ease;
-        }
-
-        .thumbnail-container:hover {
-            transform: scale(1.05);
-            border-color: rgba(0, 0, 0, 0.3);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-        }
-
-        .thumbnail-image {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transition: opacity 1.5s ease;
-            filter: grayscale(0%) brightness(1.1) contrast(1.1);
-        }
-
-        .thumbnail-image.active {
-            opacity: 1;
-        }
-
-        .thumbnail-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
-            padding: 30px;
-            transform: translateY(100%);
-            transition: transform 0.4s ease;
-        }
-
-        .thumbnail-container:hover .thumbnail-overlay {
-            transform: translateY(0);
-        }
-
-        .thumbnail-overlay .title {
-            color: white;
-            font-size: 1.1rem;
-            font-weight: 400;
-            letter-spacing: 2px;
-        }
-
-        /* Story sections with floating layout */
-        .project-story {
-            margin-top: 100px;
-            position: relative;
-        }
-
-        .story-block {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            border-radius: 15px;
-            padding: 50px;
-            margin: 60px 0;
-            max-width: 70%;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-        }
-
-        .story-block:nth-child(even) {
-            margin-left: auto;
-            margin-right: 0;
-        }
-
-        .story-block h3 {
-            font-size: 1.8rem;
-            font-weight: 400;
-            margin-bottom: 25px;
-            color: #2a2a2a;
-        }
-
-        .story-block p {
-            font-size: 1.2rem;
-            line-height: 1.9;
-            margin-bottom: 25px;
-            color: #444;
-            font-weight: 400;
-        }
-
-        /* Navigation dots */
-        .nav-dots {
-            position: fixed;
-            right: 40px;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 100;
-        }
-
-        .nav-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(0, 0, 0, 0.3);
-            margin: 20px 0;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            border: 1px solid rgba(0, 0, 0, 0.4);
-        }
-
-        .nav-dot.active {
-            background: rgba(0, 0, 0, 0.8);
-            transform: scale(1.5);
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Responsive design */
-        @media (max-width: 768px) {
-            .project-header {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            
-            .content-glass {
-                padding: 40px 30px;
-            }
-            
-            .header, .project-section {
-                padding: 80px 30px;
-            }
-            
-            .story-block {
-                max-width: 95%;
-                padding: 30px;
-            }
-            
-            .nav-dots {
-                display: none;
-            }
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Loading animation - keeping the dark theme here */
-        .loading {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            animation: fadeOut 1.5s ease forwards 2.5s;
-        }
-
-        .loading-text {
-            font-size: 1.5rem;
-            font-weight: 100;
-            letter-spacing: 5px;
-            color: rgba(255, 255, 255, 0.8);
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 0.4; }
-            50% { opacity: 1; }
-        }
-
-        @keyframes fadeOut {
-            to {
-                opacity: 0;
-                pointer-events: none;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danielle Ryba — Architecture × Strategy × Stories</title>
+  <meta name="description" content="Portfolio of Danielle Ryba — architecture, strategy, and storytelling.">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/corkboard.css">
 </head>
 <body>
-    <!-- Loading screen -->
-    <div class="loading">
-        <div class="loading-text">PORTFOLIO</div>
-    </div>
 
-    <!-- Background image layers -->
-    <div class="background-layer active" id="bg-0">
-        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1920&h=1080&fit=crop" alt="Background">
-    </div>
-    <div class="background-layer" id="bg-1">
-        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&h=1080&fit=crop" alt="Background">
-    </div>
-    <div class="background-layer" id="bg-2">
-        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1920&h=1080&fit=crop" alt="Background">
-    </div>
-    <div class="background-layer" id="bg-3">
-        <img src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?w=1920&h=1080&fit=crop" alt="Background">
-    </div>
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     CORKBOARD — main surface
+     The ::before pseudo-element on .corkboard renders the edge vignette.
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<main class="corkboard" id="board">
 
-    <!-- Floating images -->
-    <div class="floating-image" style="width: 300px; height: 200px; top: 20%; right: 10%; transform: rotate(-5deg);">
-        <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=400&h=300&fit=crop" alt="Floating">
-    </div>
-    <div class="floating-image" style="width: 250px; height: 300px; top: 60%; left: 15%; transform: rotate(3deg);">
-        <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=350&h=400&fit=crop" alt="Floating">
-    </div>
-    <div class="floating-image" style="width: 280px; height: 180px; top: 40%; left: 70%; transform: rotate(-2deg);">
-        <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=400&h=250&fit=crop" alt="Floating">
-    </div>
+  <!-- ── Architect's nameplate ────────────────────────────────────── -->
+  <header class="board-header">
+    <span class="site-name">Danielle Ryba</span>
+    <span class="site-tagline">Architecture &times; Strategy &times; Stories</span>
+  </header>
 
-    <!-- Navigation dots -->
-    <div class="nav-dots">
-        <div class="nav-dot active" data-section="0"></div>
-        <div class="nav-dot" data-section="1"></div>
-        <div class="nav-dot" data-section="2"></div>
-        <div class="nav-dot" data-section="3"></div>
-    </div>
+  <!-- ── Pinned project cards ─────────────────────────────────────── -->
+  <section class="board-grid" aria-label="Portfolio projects">
 
-    <div class="portfolio-container">
-        <!-- Header Section -->
-        <section class="header" id="section-0">
-            <h1>Danielle Ryba</h1>
-            <p class="subtitle">Architecture × Strategy × Stories</p>
-        </section>
+    <!--
+      Each .pin-assembly is:
+        <a> (link to project) wrapping:
+          .card-rotating  (handles rotation + tiny positional offset)
+            .thumbtack.COLOR
+            .project-card.PAPER-TYPE
+              .card-image > img
+              .card-body > .card-title + .tag
 
-        <!-- Project 1 -->
-        <section class="project-section" id="section-1">
-            <div class="content-glass">
-                <div class="project-header">
-                    <div class="project-info">
-                        <h2>Intentional Classrooms</h2>
-                        <div class="project-meta">
-                            STRATEGY • 2025 • New York
-                        </div>
-                        <div class="project-description">
-                            A workshop designed for educators and backed by neurocience. 
-                        </div>
-                    </div>
-                    <div class="thumbnail-container">
-                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=600&fit=crop" 
-                             alt="Urban 1" class="thumbnail-image active">
-                        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=600&fit=crop" 
-                             alt="Urban 2" class="thumbnail-image">
-                        <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=800&h=600&fit=crop" 
-                             alt="Urban 3" class="thumbnail-image">
-                        <div class="thumbnail-overlay">
-                            <div class="title">VIEW PROJECT</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="project-story">
-                <div class="story-block">
-                    <h3>The Question</h3>
-                    <p>Every great project begins with a question. In this case, it was: How do we breathe life back into forgotten urban corners? The journey started with endless site visits, conversations with locals, and mapping the invisible networks that make neighborhoods tick.</p>
-                </div>
-                <div class="story-block">
-                    <h3>The Discovery</h3>
-                    <p>What emerged was a strategy that went beyond buildings—it was about creating catalysts for community connection. The architecture became secondary to the social architecture we were really designing. People needed gathering spaces, not just buildings.</p>
-                </div>
-                <div class="story-block">
-                    <h3>The Impact</h3>
-                    <p>Six months post-implementation, foot traffic increased 340%, local businesses reported 60% higher engagement, and the community successfully organized three major cultural events. The space didn't just change—it came alive.</p>
-                </div>
-            </div>
-        </section>
+      --rot on .card-rotating  →  used by @keyframes card-wobble
+      --row-offset on .pin-assembly → small vertical stagger per card
+    -->
 
-        <!-- Project 2 -->
-        <section class="project-section" id="section-2">
-            <div class="content-glass">
-                <div class="project-header">
-                    <div class="project-info">
-                        <h2>Industrial Memory</h2>
-                        <div class="project-meta">
-                            ADAPTIVE REUSE • 2024 • CHICAGO
-                        </div>
-                        <div class="project-description">
-                            An investigation into how industrial structures can be reimagined for contemporary use while preserving their essential character and contributing to neighborhood identity through material storytelling.
-                        </div>
-                    </div>
-                    <div class="thumbnail-container">
-                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=600&fit=crop" 
-                             alt="Industrial 1" class="thumbnail-image active">
-                        <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&h=600&fit=crop" 
-                             alt="Industrial 2" class="thumbnail-image">
-                        <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&h=600&fit=crop" 
-                             alt="Industrial 3" class="thumbnail-image">
-                        <div class="thumbnail-overlay">
-                            <div class="title">VIEW PROJECT</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="project-story">
-                <div class="story-block">
-                    <h3>Reading the Bones</h3>
-                    <p>Industrial buildings hold stories in their bones—decades of work, production, and human activity. The challenge wasn't just about structural adaptation, but about honoring that history while creating space for new narratives to unfold.</p>
-                </div>
-                <div class="story-block">
-                    <h3>Material Conversations</h3>
-                    <p>We let the existing materials guide us. Exposed brick talked to new steel. Original timber beams supported contemporary glass insertions. Each intervention was a dialogue between past and future, mediated through careful material choices.</p>
-                </div>
-            </div>
-        </section>
+    <!-- ── 01 · Intentional Classrooms — trace paper, sage tack ─── -->
+    <a class="pin-assembly"
+       href="projects/intentional-classrooms.html"
+       aria-label="Intentional Classrooms — Strategy 2025 New York"
+       style="margin-top: 8px;">
+      <div class="card-rotating" style="--rot: -2.3deg;">
+        <div class="thumbtack sage"></div>
+        <article class="project-card paper-trace">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600&h=400&fit=crop&q=80"
+              alt="Intentional Classrooms"
+              loading="eager"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Intentional Classrooms</h3>
+            <span class="tag">Strategy &bull; 2025 &bull; New York</span>
+          </div>
+        </article>
+      </div>
+    </a>
 
-        <!-- Project 3 -->
-        <section class="project-section" id="section-3">
-            <div class="content-glass">
-                <div class="project-header">
-                    <div class="project-info">
-                        <h2>Democratic Space</h2>
-                        <div class="project-meta">
-                            PUBLIC STRATEGY • 2023 • NEW YORK
-                        </div>
-                        <div class="project-description">
-                            A strategic framework for creating more inclusive and accessible public spaces that respond to diverse community needs while addressing climate challenges and social equity simultaneously.
-                        </div>
-                    </div>
-                    <div class="thumbnail-container">
-                        <img src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?w=800&h=600&fit=crop" 
-                             alt="Public 1" class="thumbnail-image active">
-                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&h=600&fit=crop" 
-                             alt="Public 2" class="thumbnail-image">
-                        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=600&fit=crop" 
-                             alt="Public 3" class="thumbnail-image">
-                        <div class="thumbnail-overlay">
-                            <div class="title">VIEW PROJECT</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="project-story">
-                <div class="story-block">
-                    <h3>Democracy in Physical Form</h3>
-                    <p>Public space is democracy in physical form. This project emerged from observing how different communities use shared spaces differently, and how design can either include or exclude with seemingly innocent choices.</p>
-                </div>
-                <div class="story-block">
-                    <h3>Beyond Aesthetics</h3>
-                    <p>The strategy we developed goes beyond aesthetic considerations to address equity, accessibility, and environmental resilience. It's being implemented across multiple sites, creating a network of truly public spaces that serve everyone.</p>
-                </div>
-            </div>
-        </section>
-    </div>
+    <!-- ── 02 · Industrial Memory — notebook paper, rose tack ────── -->
+    <a class="pin-assembly"
+       href="projects/industrial-memory.html"
+       aria-label="Industrial Memory — Adaptive Reuse 2024 Chicago"
+       style="margin-top: -4px;">
+      <div class="card-rotating" style="--rot: 1.7deg;">
+        <div class="thumbtack rose"></div>
+        <article class="project-card paper-notebook">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop&q=80"
+              alt="Industrial Memory"
+              loading="eager"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Industrial Memory</h3>
+            <span class="tag">Adaptive Reuse &bull; 2024 &bull; Chicago</span>
+          </div>
+        </article>
+      </div>
+    </a>
 
-    <script>
-        // Background and section management
-        const sections = document.querySelectorAll('.project-section');
-        const navDots = document.querySelectorAll('.nav-dot');
-        const backgroundLayers = document.querySelectorAll('.background-layer');
-        const floatingImages = document.querySelectorAll('.floating-image');
-        
-        // Thumbnail cycling for each project
-        const thumbnailContainers = document.querySelectorAll('.thumbnail-container');
-        
-        thumbnailContainers.forEach(container => {
-            const images = container.querySelectorAll('.thumbnail-image');
-            let currentIndex = 0;
-            
-            setInterval(() => {
-                images[currentIndex].classList.remove('active');
-                currentIndex = (currentIndex + 1) % images.length;
-                images[currentIndex].classList.add('active');
-            }, 3000); // Change every 3 seconds
-        });
+    <!-- ── 03 · Democratic Space — plain paper, slate tack ────────── -->
+    <a class="pin-assembly"
+       href="#"
+       aria-label="Democratic Space — Public Strategy 2023 New York"
+       style="margin-top: 15px;">
+      <div class="card-rotating" style="--rot: -0.8deg;">
+        <div class="thumbtack slate"></div>
+        <article class="project-card paper-plain">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?w=600&h=400&fit=crop&q=80"
+              alt="Democratic Space"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Democratic Space</h3>
+            <span class="tag">Public Strategy &bull; 2023 &bull; New York</span>
+          </div>
+        </article>
+      </div>
+    </a>
 
-        // Intersection Observer for sections
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    
-                    // Update navigation and backgrounds
-                    const sectionIndex = entry.target.id.split('-')[1];
-                    
-                    // Update nav dots
-                    navDots.forEach(dot => dot.classList.remove('active'));
-                    if (navDots[sectionIndex]) {
-                        navDots[sectionIndex].classList.add('active');
-                    }
-                    
-                    // Update background layers
-                    backgroundLayers.forEach(bg => bg.classList.remove('active'));
-                    const targetBg = document.getElementById(`bg-${sectionIndex}`);
-                    if (targetBg) {
-                        targetBg.classList.add('active');
-                    }
-                }
-            });
-        }, { threshold: 0.4 });
+    <!-- ── 04 · Project 04 — trace paper, amber tack ─────────────── -->
+    <a class="pin-assembly"
+       href="#"
+       aria-label="Project 04"
+       style="margin-top: -10px;">
+      <div class="card-rotating" style="--rot: 3.1deg;">
+        <div class="thumbtack amber"></div>
+        <article class="project-card paper-trace">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop&q=80"
+              alt="Project 04"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Project 04</h3>
+            <span class="tag">Research &bull; 2024 &bull; Boston</span>
+          </div>
+        </article>
+      </div>
+    </a>
 
-        // Observe all sections including header
-        sections.forEach(section => observer.observe(section));
-        observer.observe(document.querySelector('.header'));
+    <!-- ── 05 · Project 05 — notebook paper, mauve tack ─────────── -->
+    <a class="pin-assembly"
+       href="#"
+       aria-label="Project 05"
+       style="margin-top: 5px;">
+      <div class="card-rotating" style="--rot: -3.5deg;">
+        <div class="thumbtack mauve"></div>
+        <article class="project-card paper-notebook">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=400&fit=crop&q=80"
+              alt="Project 05"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Project 05</h3>
+            <span class="tag">Architecture &bull; 2023 &bull; Chicago</span>
+          </div>
+        </article>
+      </div>
+    </a>
 
-        // Navigation dot clicks
-        navDots.forEach((dot, index) => {
-            dot.addEventListener('click', () => {
-                const targetSection = document.getElementById(`section-${index}`);
-                targetSection.scrollIntoView({ behavior: 'smooth' });
-            });
-        });
+    <!-- ── 06 · Project 06 — plain paper, clay tack ──────────────── -->
+    <a class="pin-assembly"
+       href="#"
+       aria-label="Project 06"
+       style="margin-top: -12px;">
+      <div class="card-rotating" style="--rot: 2.2deg;">
+        <div class="thumbtack clay"></div>
+        <article class="project-card paper-plain">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=600&h=400&fit=crop&q=80"
+              alt="Project 06"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Project 06</h3>
+            <span class="tag">Design &bull; 2022 &bull; New York</span>
+          </div>
+        </article>
+      </div>
+    </a>
 
-        // Floating images parallax effect
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const rate = scrolled * -0.5;
-            
-            floatingImages.forEach((img, index) => {
-                const speed = 0.3 + (index * 0.1);
-                img.style.transform = `translateY(${scrolled * speed}px) rotate(${img.style.transform.match(/rotate\([^)]*\)/)?.[0] || '0deg'})`;
-            });
-            
-            // Show floating images after header
-            if (scrolled > window.innerHeight * 0.3) {
-                floatingImages.forEach(img => img.classList.add('visible'));
-            }
-        });
+    <!-- ── 07 · Project 07 — trace paper, rose tack ──────────────── -->
+    <a class="pin-assembly"
+       href="#"
+       aria-label="Project 07"
+       style="margin-top: 18px;">
+      <div class="card-rotating" style="--rot: -1.5deg;">
+        <div class="thumbtack rose"></div>
+        <article class="project-card paper-trace">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&h=400&fit=crop&q=80"
+              alt="Project 07"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Project 07</h3>
+            <span class="tag">Strategy &bull; 2024 &bull; Detroit</span>
+          </div>
+        </article>
+      </div>
+    </a>
 
-        // Project interactions
-        document.querySelectorAll('.thumbnail-container').forEach(container => {
-            container.addEventListener('click', () => {
-                // Navigate to individual project page
-                console.log('Navigate to project detail page');
-            });
-        });
+    <!-- ── 08 · Project 08 — notebook paper, sage tack ───────────── -->
+    <a class="pin-assembly"
+       href="#"
+       aria-label="Project 08"
+       style="margin-top: -6px;">
+      <div class="card-rotating" style="--rot: 0.9deg;">
+        <div class="thumbtack sage"></div>
+        <article class="project-card paper-notebook">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=600&h=400&fit=crop&q=80"
+              alt="Project 08"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Project 08</h3>
+            <span class="tag">Planning &bull; 2023 &bull; Brooklyn</span>
+          </div>
+        </article>
+      </div>
+    </a>
 
-        // Keyboard navigation
-        document.addEventListener('keydown', (e) => {
-            const currentSection = document.querySelector('.nav-dot.active');
-            const currentIndex = Array.from(navDots).indexOf(currentSection);
-            
-            if (e.key === 'ArrowDown' && currentIndex < navDots.length - 1) {
-                navDots[currentIndex + 1].click();
-            } else if (e.key === 'ArrowUp' && currentIndex > 0) {
-                navDots[currentIndex - 1].click();
-            }
-        });
+    <!-- ── 09 · Project 09 — plain paper, slate tack ─────────────── -->
+    <a class="pin-assembly"
+       href="#"
+       aria-label="Project 09"
+       style="margin-top: 10px;">
+      <div class="card-rotating" style="--rot: 3.8deg;">
+        <div class="thumbtack slate"></div>
+        <article class="project-card paper-plain">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop&top&q=80"
+              alt="Project 09"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Project 09</h3>
+            <span class="tag">Adaptive Reuse &bull; 2022 &bull; Chicago</span>
+          </div>
+        </article>
+      </div>
+    </a>
 
-        // Enhanced hover effects for project titles
-        document.querySelectorAll('.project-info h2').forEach(title => {
-            title.addEventListener('mouseenter', () => {
-                title.style.textShadow = '0 0 20px rgba(0, 0, 0, 0.2)';
-            });
-            
-            title.addEventListener('mouseleave', () => {
-                title.style.textShadow = '0 2px 4px rgba(0, 0, 0, 0.1)';
-            });
-        });
-    </script>
+    <!-- ── 10 · Project 10 — trace paper, amber tack ─────────────── -->
+    <a class="pin-assembly"
+       href="#"
+       aria-label="Project 10"
+       style="margin-top: -8px;">
+      <div class="card-rotating" style="--rot: -2.8deg;">
+        <div class="thumbtack amber"></div>
+        <article class="project-card paper-trace">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?w=600&h=400&fit=crop&bottom&q=80"
+              alt="Project 10"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Project 10</h3>
+            <span class="tag">Architecture &bull; 2025 &bull; New York</span>
+          </div>
+        </article>
+      </div>
+    </a>
+
+    <!-- ── 11 · Project 11 — notebook paper, mauve tack ─────────── -->
+    <a class="pin-assembly"
+       href="#"
+       aria-label="Project 11"
+       style="margin-top: 20px;">
+      <div class="card-rotating" style="--rot: 1.2deg;">
+        <div class="thumbtack mauve"></div>
+        <article class="project-card paper-notebook">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=400&fit=crop&right&q=80"
+              alt="Project 11"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Project 11</h3>
+            <span class="tag">Design &bull; 2023 &bull; Boston</span>
+          </div>
+        </article>
+      </div>
+    </a>
+
+    <!-- ── 12 · Project 12 — plain paper, clay tack ──────────────── -->
+    <a class="pin-assembly"
+       href="#"
+       aria-label="Project 12"
+       style="margin-top: -14px;">
+      <div class="card-rotating" style="--rot: -4.0deg;">
+        <div class="thumbtack clay"></div>
+        <article class="project-card paper-plain">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=600&h=400&fit=crop&left&q=80"
+              alt="Project 12"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Project 12</h3>
+            <span class="tag">Research &bull; 2022 &bull; Chicago</span>
+          </div>
+        </article>
+      </div>
+    </a>
+
+  </section><!-- /.board-grid -->
+
+</main><!-- /.corkboard -->
+
+<script type="module">
+  import { initPageTransitions } from './js/transitions.js';
+  initPageTransitions();
+</script>
+
 </body>
 </html>
