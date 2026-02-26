@@ -173,7 +173,7 @@
   text-decoration: none;
   color: inherit;
   cursor: pointer;
-  transition: z-index 0s;
+  transition: z-index 0s, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .pin-assembly:hover {
@@ -478,4 +478,92 @@
   .board-header .site-name {
     font-size: 12px;
   }
+}
+
+/* =============================================================================
+   SCATTER ANIMATION — scroll-triggered card dispersion
+   Columns 1–2 fly left, columns 3–4 fly right.
+   Transition lives on .pin-assembly so it fires in both directions.
+   ============================================================================= */
+
+.corkboard.scattered .pin-assembly.scatter-left {
+  transform: translateX(-130%) translateY(var(--scatter-y, 0px)) rotate(-5deg);
+}
+
+.corkboard.scattered .pin-assembly.scatter-right {
+  transform: translateX(130%) translateY(var(--scatter-y, 0px)) rotate(5deg);
+}
+
+/* Suppress hover wobble while scattered */
+.corkboard.scattered .pin-assembly:hover .card-rotating {
+  animation: none;
+}
+
+/* =============================================================================
+   BOARD IDENTITY — name + bio revealed when cards scatter
+   position: fixed keeps it centered in the viewport regardless of scroll
+   ============================================================================= */
+
+#board-identity {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  text-align: center;
+  transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
+}
+
+#board-identity.revealed {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) translateY(0);
+}
+
+#board-identity .identity-name {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 200;
+  color: #1a1a1a;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin: 0;
+}
+
+#board-identity .identity-tagline {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #666666;
+  margin-top: 12px;
+}
+
+#board-identity .identity-bio {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: #555555;
+  max-width: 400px;
+  line-height: 1.8;
+  margin: 24px auto 0;
+  text-align: center;
+}
+
+#board-identity .identity-link {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #1a1a1a;
+  text-decoration: none;
+  margin-top: 20px;
+  display: block;
+  text-align: center;
+}
+
+#board-identity .identity-link:hover {
+  text-decoration: underline;
 }

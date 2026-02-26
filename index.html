@@ -7,7 +7,7 @@
   <meta name="description" content="Portfolio of Danielle Ryba — architecture, strategy, and storytelling.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/corkboard.css">
 </head>
@@ -15,32 +15,25 @@
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
      CORKBOARD — main surface
-     The ::before pseudo-element on .corkboard renders the edge vignette.
-     Board header (nameplate) is intentionally absent here — it is injected
-     via scroll animation when the time comes.
+     .corkboard is the scroll container (overflow-y: auto).
+     Scroll past 200px → cards scatter, identity reveals.
      ═══════════════════════════════════════════════════════════════════════════ -->
 <main class="corkboard" id="board">
 
   <!-- ── Pinned project cards ─────────────────────────────────────── -->
+  <!--
+    scatter-left  → columns 1–2 (cards 01,02,05,06,09,10)
+    scatter-right → columns 3–4 (cards 03,04,07,08,11,12)
+    --scatter-y   → unique per-card Y offset for natural variation
+    --rot stays on .card-rotating for the base tilt
+  -->
   <section class="board-grid" aria-label="Portfolio projects">
 
-    <!--
-      Each .pin-assembly is:
-        <a> (link to project) wrapping:
-          .card-rotating  (handles rotation + tiny positional offset)
-            .thumbtack.COLOR
-            .project-card.PAPER-TYPE
-              .card-image > img
-              .card-body > .card-title + .tag
-
-      --rot on .card-rotating  →  used by @keyframes card-wobble
-    -->
-
-    <!-- ── 01 · REFFEN — lined paper, sage tack ─────────────────── -->
-    <a class="pin-assembly"
+    <!-- ── 01 · REFFEN — lined, sage, scatter-left ──────────────── -->
+    <a class="pin-assembly scatter-left"
        href="#"
        aria-label="REFFEN — Research 2023"
-       style="margin-top: 8px;">
+       style="margin-top: 8px; --scatter-y: -22px;">
       <div class="card-rotating" style="--rot: -2.3deg;">
         <div class="thumbtack sage"></div>
         <article class="project-card paper-lined">
@@ -59,11 +52,11 @@
       </div>
     </a>
 
-    <!-- ── 02 · Edge and Boundary — lined paper, rose tack ────────── -->
-    <a class="pin-assembly"
+    <!-- ── 02 · Edge and Boundary — lined, rose, scatter-left ────── -->
+    <a class="pin-assembly scatter-left"
        href="#"
        aria-label="Edge and Boundary — Research 2023"
-       style="margin-top: -4px;">
+       style="margin-top: -4px; --scatter-y: 18px;">
       <div class="card-rotating" style="--rot: 1.7deg;">
         <div class="thumbtack rose"></div>
         <article class="project-card paper-lined">
@@ -82,11 +75,11 @@
       </div>
     </a>
 
-    <!-- ── 03 · Occupy Library — trace paper, slate tack ─────────── -->
-    <a class="pin-assembly"
+    <!-- ── 03 · Occupy Library — trace, slate, scatter-right ──────── -->
+    <a class="pin-assembly scatter-right"
        href="#"
        aria-label="Occupy Library — Architecture 2023"
-       style="margin-top: 15px;">
+       style="margin-top: 15px; --scatter-y: 12px;">
       <div class="card-rotating" style="--rot: -0.8deg;">
         <div class="thumbtack slate"></div>
         <article class="project-card paper-trace">
@@ -105,11 +98,11 @@
       </div>
     </a>
 
-    <!-- ── 04 · Xplorascape — trace paper, amber tack ────────────── -->
-    <a class="pin-assembly"
+    <!-- ── 04 · Xplorascape — trace, amber, scatter-right ─────────── -->
+    <a class="pin-assembly scatter-right"
        href="#"
        aria-label="Xplorascape — Architecture 2022"
-       style="margin-top: -10px;">
+       style="margin-top: -10px; --scatter-y: -28px;">
       <div class="card-rotating" style="--rot: 3.1deg;">
         <div class="thumbtack amber"></div>
         <article class="project-card paper-trace">
@@ -128,11 +121,11 @@
       </div>
     </a>
 
-    <!-- ── 05 · Sustainable Reverence — lined paper, mauve tack ──── -->
-    <a class="pin-assembly"
+    <!-- ── 05 · Sustainable Reverence — lined, mauve, scatter-left ── -->
+    <a class="pin-assembly scatter-left"
        href="#"
        aria-label="Sustainable Reverence — Research 2024"
-       style="margin-top: 5px;">
+       style="margin-top: 5px; --scatter-y: 25px;">
       <div class="card-rotating" style="--rot: -3.5deg;">
         <div class="thumbtack mauve"></div>
         <article class="project-card paper-lined">
@@ -151,11 +144,11 @@
       </div>
     </a>
 
-    <!-- ── 06 · Building Walkthrough — dot grid paper, clay tack ─── -->
-    <a class="pin-assembly"
+    <!-- ── 06 · Building Walkthrough — dotgrid, clay, scatter-left ── -->
+    <a class="pin-assembly scatter-left"
        href="#"
        aria-label="Building Walkthrough — Strategy 2024"
-       style="margin-top: -12px;">
+       style="margin-top: -12px; --scatter-y: -16px;">
       <div class="card-rotating" style="--rot: 2.2deg;">
         <div class="thumbtack clay"></div>
         <article class="project-card paper-dotgrid">
@@ -174,11 +167,11 @@
       </div>
     </a>
 
-    <!-- ── 07 · Space Audit + Planning Tool — dot grid, rose tack ── -->
-    <a class="pin-assembly"
+    <!-- ── 07 · Space Audit + Planning Tool — dotgrid, rose, scatter-right -->
+    <a class="pin-assembly scatter-right"
        href="#"
        aria-label="Space Audit + Planning Tool — Strategy 2024"
-       style="margin-top: 18px;">
+       style="margin-top: 18px; --scatter-y: 20px;">
       <div class="card-rotating" style="--rot: -1.5deg;">
         <div class="thumbtack rose"></div>
         <article class="project-card paper-dotgrid">
@@ -197,11 +190,11 @@
       </div>
     </a>
 
-    <!-- ── 08 · Intentional Classrooms — dot grid, sage tack ────── -->
-    <a class="pin-assembly"
+    <!-- ── 08 · Intentional Classrooms — dotgrid, sage, scatter-right -->
+    <a class="pin-assembly scatter-right"
        href="projects/intentional-classrooms.html"
        aria-label="Intentional Classrooms — Strategy 2025"
-       style="margin-top: -6px;">
+       style="margin-top: -6px; --scatter-y: -12px;">
       <div class="card-rotating" style="--rot: 0.9deg;">
         <div class="thumbtack sage"></div>
         <article class="project-card paper-dotgrid">
@@ -220,11 +213,11 @@
       </div>
     </a>
 
-    <!-- ── 09 · Intentional Classrooms Pt. II — dot grid, slate ─── -->
-    <a class="pin-assembly"
+    <!-- ── 09 · Intentional Classrooms Pt. II — dotgrid, slate, scatter-left -->
+    <a class="pin-assembly scatter-left"
        href="#"
        aria-label="Intentional Classrooms Pt. II — Strategy 2025"
-       style="margin-top: 10px;">
+       style="margin-top: 10px; --scatter-y: 30px;">
       <div class="card-rotating" style="--rot: 3.8deg;">
         <div class="thumbtack slate"></div>
         <article class="project-card paper-dotgrid">
@@ -243,11 +236,11 @@
       </div>
     </a>
 
-    <!-- ── 10 · Hockney Isovists — trace paper, amber tack ───────── -->
-    <a class="pin-assembly"
+    <!-- ── 10 · Hockney Isovists — trace, amber, scatter-left ──────── -->
+    <a class="pin-assembly scatter-left"
        href="#"
        aria-label="Hockney Isovists — Architecture 2024"
-       style="margin-top: -8px;">
+       style="margin-top: -8px; --scatter-y: -20px;">
       <div class="card-rotating" style="--rot: -2.8deg;">
         <div class="thumbtack amber"></div>
         <article class="project-card paper-trace">
@@ -266,11 +259,11 @@
       </div>
     </a>
 
-    <!-- ── 11 · Flower Scans — trace paper, mauve tack ───────────── -->
-    <a class="pin-assembly"
+    <!-- ── 11 · Flower Scans — trace, mauve, scatter-right ───────── -->
+    <a class="pin-assembly scatter-right"
        href="#"
        aria-label="Flower Scans — Architecture 2024"
-       style="margin-top: 20px;">
+       style="margin-top: 20px; --scatter-y: 15px;">
       <div class="card-rotating" style="--rot: 1.2deg;">
         <div class="thumbtack mauve"></div>
         <article class="project-card paper-trace">
@@ -289,11 +282,11 @@
       </div>
     </a>
 
-    <!-- ── 12 · Marketing & Graphics — plain paper, clay tack ─────── -->
-    <a class="pin-assembly"
+    <!-- ── 12 · Marketing & Graphics — plain, clay, scatter-right ─── -->
+    <a class="pin-assembly scatter-right"
        href="#"
        aria-label="Marketing & Graphics — Writing 2024"
-       style="margin-top: -14px;">
+       style="margin-top: -14px; --scatter-y: -25px;">
       <div class="card-rotating" style="--rot: -4.0deg;">
         <div class="thumbtack clay"></div>
         <article class="project-card paper-plain">
@@ -314,11 +307,46 @@
 
   </section><!-- /.board-grid -->
 
+  <!-- ── Identity panel — fixed center, revealed when cards scatter ── -->
+  <div id="board-identity" aria-hidden="true">
+    <p class="identity-name">Danielle Ryba</p>
+    <p class="identity-tagline">Architecture &times; Strategy &times; Stories</p>
+    <p class="identity-bio">Designer, strategist, and storyteller working at the intersection of space and human behavior. Based in New York.</p>
+    <a class="identity-link" href="#">About &rarr;</a>
+  </div>
+
 </main><!-- /.corkboard -->
 
 <script type="module">
   import { initPageTransitions } from './js/transitions.js';
   initPageTransitions();
+</script>
+
+<script>
+  (function () {
+    const board   = document.querySelector('.corkboard');
+    const identity = document.getElementById('board-identity');
+    let ticking   = false;
+    let scattered = false;
+
+    function update() {
+      const shouldScatter = board.scrollTop > 200;
+      if (shouldScatter !== scattered) {
+        scattered = shouldScatter;
+        board.classList.toggle('scattered', scattered);
+        identity.classList.toggle('revealed', scattered);
+        identity.setAttribute('aria-hidden', String(!scattered));
+      }
+      ticking = false;
+    }
+
+    board.addEventListener('scroll', function () {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    }, { passive: true });
+  })();
 </script>
 
 </body>
