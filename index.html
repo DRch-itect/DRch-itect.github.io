@@ -324,13 +324,15 @@
 
 <script>
   (function () {
-    const board   = document.querySelector('.corkboard');
+    const board    = document.querySelector('.corkboard');
     const identity = document.getElementById('board-identity');
-    let ticking   = false;
-    let scattered = false;
+    let ticking    = false;
+    let scattered  = false;
 
     function update() {
-      const shouldScatter = board.scrollTop > 200;
+      const scrollY = window.scrollY;
+      console.log('scroll fired', scrollY);
+      const shouldScatter = scrollY > 200;
       if (shouldScatter !== scattered) {
         scattered = shouldScatter;
         board.classList.toggle('scattered', scattered);
@@ -340,7 +342,9 @@
       ticking = false;
     }
 
-    board.addEventListener('scroll', function () {
+    // .corkboard has min-height:100vh with no fixed height, so it is NOT a
+    // scroll container — the window scrolls. Listen here, not on the element.
+    window.addEventListener('scroll', function () {
       if (!ticking) {
         requestAnimationFrame(update);
         ticking = true;
