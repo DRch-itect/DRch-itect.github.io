@@ -1,9 +1,10 @@
 /* =============================================================================
-   CORKBOARD.CSS — Main board, pinned cards, thumbtacks, paper types
+   CORKBOARD.CSS
+   Full rewrite — cork surface, pinned cards, thumbtacks, paper types
    ============================================================================= */
 
 /* =============================================================================
-   FONT — Montserrat applied globally to corkboard page
+   FONT — Montserrat applied to all corkboard text
    ============================================================================= */
 
 .corkboard,
@@ -16,8 +17,8 @@
 
 /* =============================================================================
    CORKBOARD SURFACE
-   Dense fine-grain cork texture using many layered CSS radial-gradients.
-   Tones: #c4956a, #b8845a, #c9a070, #d4aa7a, #a87048, #bf9060
+   30+ layered radial-gradients: small (2–8% size), dense, varied position.
+   Colors: #c4956a #b8845a #c9a070 #d4aa7a #a87048 #bf9060 #d4b483
    ============================================================================= */
 
 .corkboard {
@@ -26,107 +27,98 @@
   width: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-
-  /* Base cork tone */
   background-color: #c4956a;
-
   background-image:
-    /* ── Macro cell variation ────────────────────────────────────────── */
-    radial-gradient(ellipse 200px 110px at 10% 12%, rgba(212,170,122,0.52) 0%, transparent 100%),
-    radial-gradient(ellipse 160px 240px at 82%  8%, rgba(184,132,90,0.45)  0%, transparent 100%),
-    radial-gradient(ellipse 280px 130px at 48% 28%, rgba(201,160,112,0.48) 0%, transparent 100%),
-    radial-gradient(ellipse 180px 280px at 15% 62%, rgba(212,170,122,0.46) 0%, transparent 100%),
-    radial-gradient(ellipse 160px 220px at 70% 52%, rgba(168,112,72,0.42)  0%, transparent 100%),
-    radial-gradient(ellipse 240px 140px at 36% 82%, rgba(191,144,96,0.44)  0%, transparent 100%),
-    radial-gradient(ellipse 200px 260px at 90% 70%, rgba(184,132,90,0.40)  0%, transparent 100%),
-    radial-gradient(ellipse 180px 100px at 55% 95%, rgba(201,160,112,0.38) 0%, transparent 100%),
 
-    /* ── Medium grain spots ─────────────────────────────────────────── */
-    radial-gradient(ellipse 28px 18px at  6%  6%, rgba(168,112,72,0.58)  0%, transparent 100%),
-    radial-gradient(ellipse 22px 32px at 14% 20%, rgba(212,170,122,0.62) 0%, transparent 100%),
-    radial-gradient(ellipse 32px 20px at 24%  9%, rgba(184,132,90,0.54)  0%, transparent 100%),
-    radial-gradient(ellipse 18px 30px at 36% 30%, rgba(168,112,72,0.55)  0%, transparent 100%),
-    radial-gradient(ellipse 30px 18px at 48%  6%, rgba(201,160,112,0.58) 0%, transparent 100%),
-    radial-gradient(ellipse 20px 34px at 60% 18%, rgba(191,144,96,0.52)  0%, transparent 100%),
-    radial-gradient(ellipse 35px 20px at 74%  8%, rgba(212,170,122,0.56) 0%, transparent 100%),
-    radial-gradient(ellipse 24px 36px at 86%  2%, rgba(168,112,72,0.54)  0%, transparent 100%),
-    radial-gradient(ellipse 28px 18px at  2% 48%, rgba(184,132,90,0.56)  0%, transparent 100%),
-    radial-gradient(ellipse 18px 28px at 12% 58%, rgba(201,160,112,0.52) 0%, transparent 100%),
-    radial-gradient(ellipse 34px 20px at 24% 44%, rgba(168,112,72,0.50)  0%, transparent 100%),
-    radial-gradient(ellipse 22px 32px at 38% 65%, rgba(212,170,122,0.54) 0%, transparent 100%),
-    radial-gradient(ellipse 30px 18px at 52% 52%, rgba(191,144,96,0.52)  0%, transparent 100%),
-    radial-gradient(ellipse 18px 30px at 64% 42%, rgba(184,132,90,0.50)  0%, transparent 100%),
-    radial-gradient(ellipse 28px 20px at 78% 60%, rgba(201,160,112,0.48) 0%, transparent 100%),
-    radial-gradient(ellipse 20px 34px at 92% 46%, rgba(168,112,72,0.52)  0%, transparent 100%),
-    radial-gradient(ellipse 35px 22px at  8% 80%, rgba(212,170,122,0.50) 0%, transparent 100%),
-    radial-gradient(ellipse 22px 32px at 20% 88%, rgba(184,132,90,0.48)  0%, transparent 100%),
-    radial-gradient(ellipse 30px 18px at 32% 76%, rgba(191,144,96,0.50)  0%, transparent 100%),
-    radial-gradient(ellipse 18px 28px at 46% 90%, rgba(168,112,72,0.48)  0%, transparent 100%),
-    radial-gradient(ellipse 32px 20px at 58% 82%, rgba(201,160,112,0.44) 0%, transparent 100%),
-    radial-gradient(ellipse 24px 36px at 70% 76%, rgba(212,170,122,0.46) 0%, transparent 100%),
-    radial-gradient(ellipse 28px 18px at 84% 88%, rgba(184,132,90,0.42)  0%, transparent 100%),
-    radial-gradient(ellipse 20px 30px at 96% 94%, rgba(191,144,96,0.40)  0%, transparent 100%),
+    /* ── Row 1: top strip (y 2–18%) ─────────────────────────────── */
+    radial-gradient(ellipse 4%  3% at  5%  5%, rgba(212,170,122,0.65) 0%, transparent 100%),
+    radial-gradient(ellipse 2%  5% at 14%  9%, rgba(168,112, 72,0.58) 0%, transparent 100%),
+    radial-gradient(ellipse 5%  3% at 25%  4%, rgba(201,160,112,0.62) 0%, transparent 100%),
+    radial-gradient(ellipse 3%  6% at 37% 13%, rgba(184,132, 90,0.55) 0%, transparent 100%),
+    radial-gradient(ellipse 6%  4% at 50%  7%, rgba(212,180,131,0.60) 0%, transparent 100%),
+    radial-gradient(ellipse 3%  3% at 61% 11%, rgba(168,112, 72,0.58) 0%, transparent 100%),
+    radial-gradient(ellipse 5%  4% at 73%  5%, rgba(191,144, 96,0.62) 0%, transparent 100%),
+    radial-gradient(ellipse 2%  6% at 83%  9%, rgba(196,149,106,0.55) 0%, transparent 100%),
+    radial-gradient(ellipse 4%  3% at 93% 15%, rgba(212,170,122,0.58) 0%, transparent 100%),
 
-    /* ── Small dark grain (shadows between cork cells) ───────────────── */
-    radial-gradient(ellipse 18px 12px at 10% 32%, rgba(128,76,36,0.40)  0%, transparent 100%),
-    radial-gradient(ellipse 14px 20px at 28% 16%, rgba(120,72,32,0.35)  0%, transparent 100%),
-    radial-gradient(ellipse 20px 14px at 56% 24%, rgba(132,80,38,0.38)  0%, transparent 100%),
-    radial-gradient(ellipse 16px 22px at 72% 38%, rgba(124,74,34,0.35)  0%, transparent 100%),
-    radial-gradient(ellipse 22px 14px at 42% 56%, rgba(128,78,36,0.38)  0%, transparent 100%),
-    radial-gradient(ellipse 14px 18px at 88% 28%, rgba(120,72,32,0.32)  0%, transparent 100%),
-    radial-gradient(ellipse 18px 12px at 16% 70%, rgba(128,78,36,0.35)  0%, transparent 100%),
-    radial-gradient(ellipse 16px 20px at 62% 92%, rgba(124,74,34,0.30)  0%, transparent 100%),
-    radial-gradient(ellipse 20px 14px at 80% 82%, rgba(128,80,38,0.32)  0%, transparent 100%),
-    radial-gradient(ellipse 14px 18px at 34% 98%, rgba(120,72,32,0.28)  0%, transparent 100%),
+    /* ── Row 2: upper-mid (y 20–42%) ─────────────────────────────── */
+    radial-gradient(ellipse 3%  5% at  8% 28%, rgba(201,160,112,0.60) 0%, transparent 100%),
+    radial-gradient(ellipse 6%  3% at 20% 36%, rgba(184,132, 90,0.55) 0%, transparent 100%),
+    radial-gradient(ellipse 4%  6% at 32% 24%, rgba(212,180,131,0.58) 0%, transparent 100%),
+    radial-gradient(ellipse 2%  4% at 44% 40%, rgba(168,112, 72,0.62) 0%, transparent 100%),
+    radial-gradient(ellipse 5%  3% at 55% 30%, rgba(196,149,106,0.56) 0%, transparent 100%),
+    radial-gradient(ellipse 3%  5% at 67% 42%, rgba(191,144, 96,0.60) 0%, transparent 100%),
+    radial-gradient(ellipse 6%  4% at 78% 26%, rgba(212,170,122,0.55) 0%, transparent 100%),
+    radial-gradient(ellipse 4%  3% at 89% 38%, rgba(201,160,112,0.58) 0%, transparent 100%),
 
-    /* ── Extra fill grain (dense mid-field spots) ────────────────────── */
-    radial-gradient(ellipse 12px 8px  at  3% 24%, rgba(196,149,106,0.60) 0%, transparent 100%),
-    radial-gradient(ellipse  8px 14px at 18% 36%, rgba(180,132,74,0.52)  0%, transparent 100%),
-    radial-gradient(ellipse 10px 16px at 30% 52%, rgba(212,170,122,0.50) 0%, transparent 100%),
-    radial-gradient(ellipse 14px  9px at 44% 14%, rgba(168,112,72,0.55)  0%, transparent 100%),
-    radial-gradient(ellipse  9px 14px at 54% 68%, rgba(191,144,96,0.48)  0%, transparent 100%),
-    radial-gradient(ellipse 13px  8px at 66% 32%, rgba(184,132,90,0.50)  0%, transparent 100%),
-    radial-gradient(ellipse  8px 12px at 76% 86%, rgba(201,160,112,0.44) 0%, transparent 100%),
-    radial-gradient(ellipse 12px 10px at 92% 18%, rgba(168,112,72,0.52)  0%, transparent 100%),
-    radial-gradient(ellipse 10px 14px at  4% 94%, rgba(212,170,122,0.42) 0%, transparent 100%),
-    radial-gradient(ellipse 16px  9px at 22% 62%, rgba(191,144,96,0.46)  0%, transparent 100%),
-    radial-gradient(ellipse  9px 13px at 50% 38%, rgba(184,132,90,0.44)  0%, transparent 100%),
-    radial-gradient(ellipse 11px  8px at 68% 14%, rgba(201,160,112,0.50) 0%, transparent 100%),
+    /* ── Row 3: mid (y 45–65%) ───────────────────────────────────── */
+    radial-gradient(ellipse 5%  4% at 11% 52%, rgba(184,132, 90,0.58) 0%, transparent 100%),
+    radial-gradient(ellipse 3%  6% at 23% 60%, rgba(212,180,131,0.52) 0%, transparent 100%),
+    radial-gradient(ellipse 4%  3% at 36% 48%, rgba(168,112, 72,0.60) 0%, transparent 100%),
+    radial-gradient(ellipse 7%  5% at 50% 56%, rgba(196,149,106,0.55) 0%, transparent 100%),
+    radial-gradient(ellipse 2%  4% at 62% 50%, rgba(212,170,122,0.62) 0%, transparent 100%),
+    radial-gradient(ellipse 5%  3% at 74% 63%, rgba(201,160,112,0.56) 0%, transparent 100%),
+    radial-gradient(ellipse 3%  5% at 87% 48%, rgba(191,144, 96,0.55) 0%, transparent 100%),
+    radial-gradient(ellipse 4%  2% at 97% 57%, rgba(184,132, 90,0.52) 0%, transparent 100%),
 
-    /* ── Horizontal fiber grain ─────────────────────────────────────── */
+    /* ── Row 4: lower-mid (y 66–84%) ─────────────────────────────── */
+    radial-gradient(ellipse 3%  5% at  6% 72%, rgba(212,180,131,0.58) 0%, transparent 100%),
+    radial-gradient(ellipse 5%  4% at 18% 80%, rgba(168,112, 72,0.55) 0%, transparent 100%),
+    radial-gradient(ellipse 6%  3% at 30% 68%, rgba(196,149,106,0.60) 0%, transparent 100%),
+    radial-gradient(ellipse 4%  6% at 43% 78%, rgba(212,170,122,0.56) 0%, transparent 100%),
+    radial-gradient(ellipse 2%  4% at 57% 74%, rgba(201,160,112,0.62) 0%, transparent 100%),
+    radial-gradient(ellipse 5%  3% at 69% 82%, rgba(191,144, 96,0.55) 0%, transparent 100%),
+    radial-gradient(ellipse 3%  5% at 81% 70%, rgba(184,132, 90,0.58) 0%, transparent 100%),
+    radial-gradient(ellipse 4%  4% at 93% 78%, rgba(212,180,131,0.52) 0%, transparent 100%),
+
+    /* ── Row 5: bottom strip (y 86–100%) ─────────────────────────── */
+    radial-gradient(ellipse 5%  3% at 10% 90%, rgba(196,149,106,0.58) 0%, transparent 100%),
+    radial-gradient(ellipse 3%  6% at 28% 96%, rgba(212,170,122,0.55) 0%, transparent 100%),
+    radial-gradient(ellipse 6%  4% at 47% 88%, rgba(168,112, 72,0.60) 0%, transparent 100%),
+    radial-gradient(ellipse 4%  3% at 65% 94%, rgba(201,160,112,0.56) 0%, transparent 100%),
+    radial-gradient(ellipse 2%  5% at 82% 90%, rgba(191,144, 96,0.55) 0%, transparent 100%),
+    radial-gradient(ellipse 5%  4% at 97% 97%, rgba(184,132, 90,0.52) 0%, transparent 100%),
+
+    /* ── Dark shadow spots (between cells) ───────────────────────── */
+    radial-gradient(ellipse 3%  2% at  3% 38%, rgba(110,64,28,0.42) 0%, transparent 100%),
+    radial-gradient(ellipse 2%  3% at 17% 65%, rgba(110,64,28,0.38) 0%, transparent 100%),
+    radial-gradient(ellipse 3%  2% at 45% 18%, rgba(110,64,28,0.40) 0%, transparent 100%),
+    radial-gradient(ellipse 2%  3% at 59% 85%, rgba(110,64,28,0.36) 0%, transparent 100%),
+    radial-gradient(ellipse 3%  2% at 76% 44%, rgba(110,64,28,0.38) 0%, transparent 100%),
+    radial-gradient(ellipse 2%  3% at 91% 62%, rgba(110,64,28,0.34) 0%, transparent 100%),
+
+    /* ── Horizontal fiber grain ───────────────────────────────────── */
     repeating-linear-gradient(
       90deg,
-      transparent             0px,  transparent             3px,
-      rgba(0,0,0,0.011)       3px,  rgba(0,0,0,0.011)       4px,
-      transparent             4px,  transparent             9px,
-      rgba(255,255,255,0.008) 9px,  rgba(255,255,255,0.008) 10px
+      transparent             0px, transparent             3px,
+      rgba(0,0,0,0.010)       3px, rgba(0,0,0,0.010)       4px,
+      transparent             4px, transparent             9px,
+      rgba(255,255,255,0.007) 9px, rgba(255,255,255,0.007) 10px
     ),
-
-    /* ── Cross-fiber grain ──────────────────────────────────────────── */
     repeating-linear-gradient(
       180deg,
-      transparent       0px,  transparent       12px,
-      rgba(0,0,0,0.006) 12px, rgba(0,0,0,0.006) 13px
+      transparent       0px, transparent       13px,
+      rgba(0,0,0,0.006) 13px, rgba(0,0,0,0.006) 14px
     );
 }
 
-/* Edge vignette — fixed so it doesn't scroll away */
+/* Edge vignette — fixed, doesn't scroll */
 .corkboard::before {
   content: '';
   position: fixed;
   inset: 0;
   background: radial-gradient(
-    ellipse 70% 65% at 50% 50%,
+    ellipse 68% 62% at 50% 50%,
     transparent      0%,
-    rgba(0,0,0,0.12) 55%,
-    rgba(0,0,0,0.35) 100%
+    rgba(0,0,0,0.14) 52%,
+    rgba(0,0,0,0.40) 100%
   );
   pointer-events: none;
   z-index: 2;
 }
 
 /* =============================================================================
-   BOARD HEADER — Architect's nameplate, top of the board
+   BOARD HEADER — nameplate (hidden on load; injected by scroll animation)
    ============================================================================= */
 
 .board-header {
@@ -156,60 +148,40 @@
 }
 
 /* =============================================================================
-   BOARD GRID — 4-column grid; cards fill it with rotations + offsets
+   BOARD GRID
    ============================================================================= */
 
 .board-grid {
   position: relative;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(4, 252px);
-  gap: 64px 44px;
+  grid-template-columns: repeat(4, 260px);
+  gap: 72px 52px;
   justify-content: center;
-  padding: 44px 64px 120px;
+  padding: 52px 64px 140px;
   align-items: start;
 }
 
 /* =============================================================================
-   PIN ASSEMBLY — Anchor wrapper for thumbtack + rotating card unit
+   PIN ASSEMBLY — anchor wrapper for tack + card
    ============================================================================= */
 
 .pin-assembly {
   display: block;
   position: relative;
   padding-top: 14px;
-  filter: var(--shadow-card);
-  transition: filter 0.30s ease, z-index 0s;
-  cursor: pointer;
   text-decoration: none;
   color: inherit;
+  cursor: pointer;
+  transition: z-index 0s;
 }
 
 .pin-assembly:hover {
-  filter: var(--shadow-card-hover);
   z-index: 30;
 }
 
-.pin-assembly:hover .card-rotating {
-  animation: card-wobble 1.5s ease-in-out infinite;
-}
-
-.pin-assembly:hover .thumbtack {
-  filter: brightness(1.18) saturate(1.12);
-}
-
-@keyframes card-wobble {
-  0%   { transform: rotate(var(--rot, 0deg)) translateY(0px); }
-  18%  { transform: rotate(calc(var(--rot, 0deg) + 0.9deg)) translateY(-4px); }
-  38%  { transform: rotate(calc(var(--rot, 0deg) - 0.8deg)) translateY(-6px); }
-  58%  { transform: rotate(calc(var(--rot, 0deg) + 0.65deg)) translateY(-5px); }
-  78%  { transform: rotate(calc(var(--rot, 0deg) - 0.7deg)) translateY(-6px); }
-  92%  { transform: rotate(calc(var(--rot, 0deg) + 0.3deg)) translateY(-3px); }
-  100% { transform: rotate(var(--rot, 0deg)) translateY(0px); }
-}
-
 /* =============================================================================
-   CARD-ROTATING — inner wrapper; pivots around the tack point
+   CARD-ROTATING — applies base rotation; pivot at thumbtack
    ============================================================================= */
 
 .card-rotating {
@@ -217,6 +189,21 @@
   position: relative;
   transform: rotate(var(--rot));
   transform-origin: 50% 0%;
+  transition: transform 0.3s ease;
+}
+
+.pin-assembly:hover .card-rotating {
+  animation: card-wobble 1.8s ease-in-out infinite;
+}
+
+@keyframes card-wobble {
+  0%    { transform: rotate(var(--rot))                    translateY(-6px) scale(1.02); }
+  16%   { transform: rotate(calc(var(--rot) + 0.8deg))    translateY(-6px) scale(1.02); }
+  33%   { transform: rotate(calc(var(--rot) - 0.8deg))    translateY(-6px) scale(1.02); }
+  50%   { transform: rotate(calc(var(--rot) + 0.8deg))    translateY(-6px) scale(1.02); }
+  67%   { transform: rotate(calc(var(--rot) - 0.8deg))    translateY(-6px) scale(1.02); }
+  83%   { transform: rotate(calc(var(--rot) + 0.8deg))    translateY(-6px) scale(1.02); }
+  100%  { transform: rotate(var(--rot))                    translateY(-6px) scale(1.02); }
 }
 
 /* =============================================================================
@@ -225,105 +212,125 @@
 
 .thumbtack {
   position: absolute;
-  top: -8px;
+  top: -10px;
   left: 50%;
   transform: translateX(-50%);
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   z-index: 12;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.40);
   transition: filter 0.25s ease;
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.52),
-    0 0 0 1px rgba(0, 0, 0, 0.12),
-    inset 0 1px 1px rgba(255, 255, 255, 0.18);
 }
 
+.pin-assembly:hover .thumbtack {
+  filter: brightness(1.15) saturate(1.1);
+}
+
+/* Specular highlight */
 .thumbtack::after {
   content: '';
   position: absolute;
-  inset: 0;
+  top: 14%;
+  left: 14%;
+  width: 36%;
+  height: 28%;
   border-radius: 50%;
-  background: radial-gradient(
-    circle at 36% 30%,
-    rgba(255, 255, 255, 0.76) 0%,
-    rgba(255, 255, 255, 0.28) 28%,
-    transparent 55%
-  );
+  background: rgba(255, 255, 255, 0.72);
+  transform: rotate(-35deg);
   pointer-events: none;
 }
 
+/* ── Thumbtack color variants ──────────────────────────────────────── */
+
 .thumbtack.rose {
-  background: radial-gradient(circle at 50% 50%,
-    #d49490 0%, #b07870 58%, #8c5e58 100%);
+  background: radial-gradient(circle at 35% 35%,
+    #e8c0c0 0%, #d4a5a5 45%, #b08080 100%);
 }
 
 .thumbtack.sage {
-  background: radial-gradient(circle at 50% 50%,
-    #8aba8e 0%, #6e9a72 58%, #527858 100%);
+  background: radial-gradient(circle at 35% 35%,
+    #bcd8bc 0%, #a5c4a5 45%, #7a9e7a 100%);
 }
 
 .thumbtack.slate {
-  background: radial-gradient(circle at 50% 50%,
-    #8aaece 0%, #6e90ae 58%, #527090 100%);
+  background: radial-gradient(circle at 35% 35%,
+    #bccad8 0%, #a5b4c4 45%, #7a90a8 100%);
 }
 
 .thumbtack.amber {
-  background: radial-gradient(circle at 50% 50%,
-    #d4b66e 0%, #b09450 58%, #887238 100%);
+  background: radial-gradient(circle at 35% 35%,
+    #d8c898 0%, #c4b47a 45%, #a89058 100%);
 }
 
 .thumbtack.mauve {
-  background: radial-gradient(circle at 50% 50%,
-    #b89ab8 0%, #9a7e9a 58%, #787078 100%);
+  background: radial-gradient(circle at 35% 35%,
+    #d8bcd8 0%, #c4a5c4 45%, #a07aa0 100%);
 }
 
 .thumbtack.clay {
-  background: radial-gradient(circle at 50% 50%,
-    #b48c78 0%, #987060 58%, #785248 100%);
+  background: radial-gradient(circle at 35% 35%,
+    #d8b088 0%, #c4956a 45%, #a07048 100%);
 }
 
 /* =============================================================================
-   PROJECT CARD — Base card structure
+   PROJECT CARD — base structure
    ============================================================================= */
 
 .project-card {
-  --rot: 0deg;
   position: relative;
-  width: 252px;
-  height: 354px;
+  width: 260px;
+  height: 360px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  border-radius: 2px;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.25),
+    0 1px  3px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+  background-color: #fdfdfd;
 }
 
-/* Cover image — top 60% */
+.pin-assembly:hover .project-card {
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.38),
+    0  4px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* =============================================================================
+   CARD IMAGE — top 60%
+   ============================================================================= */
+
 .card-image {
   width: 100%;
   height: 60%;
   flex-shrink: 0;
   overflow: hidden;
-  position: relative;
 }
 
 .card-image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  display: block;
-  filter: grayscale(20%) brightness(1.02) contrast(1.04);
-  transition: filter 0.4s ease;
+  transition: filter 0.35s ease;
+  filter: grayscale(18%) brightness(1.02) contrast(1.04);
 }
 
 .pin-assembly:hover .card-image img {
-  filter: grayscale(10%) brightness(1.05) contrast(1.06);
+  filter: grayscale(8%) brightness(1.06) contrast(1.06);
 }
 
-/* Text area — bottom ~40% */
+/* =============================================================================
+   CARD TEXT AREA — bottom 40%
+   ============================================================================= */
+
 .card-body {
   flex: 1;
-  padding: 10px 12px 14px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -332,67 +339,96 @@
   z-index: 1;
 }
 
+.card-title {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #1a1a1a;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+
+.tag {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #888888;
+  line-height: 1.4;
+}
+
 /* =============================================================================
    PAPER TYPE 1 — Trace paper
-   Semi-transparent pale yellow, faint graph grid every 20px
+   Semi-transparent warm yellow, faint graph grid every 20px
    ============================================================================= */
 
 .paper-trace {
-  background-color: rgba(245, 240, 216, 0.60);
+  background-color: rgba(245, 240, 216, 0.62);
   background-image:
-    linear-gradient(rgba(100,140,180,0.15) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(100,140,180,0.15) 1px, transparent 1px);
-  background-size: 20px 20px;
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 19px,
+      rgba(100, 140, 180, 0.12) 20px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 19px,
+      rgba(100, 140, 180, 0.12) 20px
+    );
 }
 
 .paper-trace .card-image img {
-  filter: grayscale(30%) brightness(1.04) contrast(0.94) opacity(0.88);
+  filter: grayscale(28%) brightness(1.04) contrast(0.95) opacity(0.90);
 }
 
 /* =============================================================================
    PAPER TYPE 2 — Dot grid paper
-   Off-white, 1.5px dots on an 18px grid
+   Off-white, 1px dots every 18px
    ============================================================================= */
 
 .paper-dotgrid {
   background-color: #fafaf8;
   background-image: radial-gradient(
-    circle at 1px 1px,
-    rgba(80,80,80,0.2) 0px,
-    rgba(80,80,80,0.2) 0.75px,
-    transparent 0.75px
+    circle,
+    rgba(80, 80, 80, 0.25) 1px,
+    transparent 1px
   );
   background-size: 18px 18px;
 }
 
 /* =============================================================================
    PAPER TYPE 3 — Lined paper
-   Warm off-white, horizontal lines every 24px, red margin at 32px
+   Warm off-white, horizontal rules every 24px, red margin at 32px
    ============================================================================= */
 
 .paper-lined {
   background-color: #faf8f0;
-  background-image:
-    /* Red vertical margin line */
-    linear-gradient(
-      90deg,
-      transparent 31px,
-      rgba(210,80,80,0.45) 31px,
-      rgba(210,80,80,0.45) 33px,
-      transparent 33px
-    ),
-    /* Blue horizontal ruled lines at 24px pitch */
-    repeating-linear-gradient(
-      transparent       0px,
-      transparent      23px,
-      rgba(180,200,230,0.4) 23px,
-      rgba(180,200,230,0.4) 24px
-    );
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 23px,
+    rgba(180, 200, 230, 0.5) 24px
+  );
+}
+
+/* Red margin line via pseudo-element */
+.paper-lined::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 32px;
+  bottom: 0;
+  width: 2px;
+  background: rgba(220, 100, 100, 0.40);
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* =============================================================================
    PAPER TYPE 4 — Plain paper
-   Clean white, no lines
+   Clean white, no pattern
    ============================================================================= */
 
 .paper-plain {
@@ -403,23 +439,23 @@
    RESPONSIVE BREAKPOINTS
    ============================================================================= */
 
-@media (max-width: 1160px) {
+@media (max-width: 1280px) {
   .board-grid {
-    grid-template-columns: repeat(3, 252px);
-    gap: 60px 44px;
+    grid-template-columns: repeat(3, 260px);
+    gap: 68px 52px;
   }
 }
 
-@media (max-width: 840px) {
+@media (max-width: 920px) {
   .board-grid {
-    grid-template-columns: repeat(2, 234px);
-    gap: 54px 36px;
-    padding: 36px 32px 100px;
+    grid-template-columns: repeat(2, 240px);
+    gap: 60px 40px;
+    padding: 40px 36px 110px;
   }
 
   .project-card {
-    width: 234px;
-    height: 330px;
+    width: 240px;
+    height: 332px;
   }
 
   .board-header {
@@ -427,16 +463,16 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .board-grid {
     grid-template-columns: repeat(2, 192px);
-    gap: 46px 24px;
-    padding: 28px 20px 80px;
+    gap: 48px 24px;
+    padding: 28px 20px 90px;
   }
 
   .project-card {
     width: 192px;
-    height: 270px;
+    height: 266px;
   }
 
   .board-header .site-name {
