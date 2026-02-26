@@ -163,7 +163,7 @@
   position: relative;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(4, 210px);
+  grid-template-columns: repeat(4, 252px);
   gap: 64px 44px;
   justify-content: center;
   padding: 44px 64px 120px;
@@ -290,8 +290,8 @@
 .project-card {
   --rot: 0deg;
   position: relative;
-  width: 210px;
-  height: 295px;
+  width: 252px;
+  height: 354px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -338,7 +338,7 @@
    ============================================================================= */
 
 .paper-trace {
-  background-color: rgba(245, 240, 216, 0.88);
+  background-color: rgba(245, 240, 216, 0.60);
   background-image:
     linear-gradient(rgba(100,140,180,0.15) 1px, transparent 1px),
     linear-gradient(90deg, rgba(100,140,180,0.15) 1px, transparent 1px);
@@ -405,21 +405,21 @@
 
 @media (max-width: 1160px) {
   .board-grid {
-    grid-template-columns: repeat(3, 210px);
+    grid-template-columns: repeat(3, 252px);
     gap: 60px 44px;
   }
 }
 
 @media (max-width: 840px) {
   .board-grid {
-    grid-template-columns: repeat(2, 195px);
+    grid-template-columns: repeat(2, 234px);
     gap: 54px 36px;
     padding: 36px 32px 100px;
   }
 
   .project-card {
-    width: 195px;
-    height: 274px;
+    width: 234px;
+    height: 330px;
   }
 
   .board-header {
@@ -429,14 +429,14 @@
 
 @media (max-width: 480px) {
   .board-grid {
-    grid-template-columns: repeat(2, 160px);
+    grid-template-columns: repeat(2, 192px);
     gap: 46px 24px;
     padding: 28px 20px 80px;
   }
 
   .project-card {
-    width: 160px;
-    height: 225px;
+    width: 192px;
+    height: 270px;
   }
 
   .board-header .site-name {

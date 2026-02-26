@@ -16,14 +16,10 @@
 <!-- ═══════════════════════════════════════════════════════════════════════════
      CORKBOARD — main surface
      The ::before pseudo-element on .corkboard renders the edge vignette.
+     Board header (nameplate) is intentionally absent here — it is injected
+     via scroll animation when the time comes.
      ═══════════════════════════════════════════════════════════════════════════ -->
 <main class="corkboard" id="board">
-
-  <!-- ── Architect's nameplate ────────────────────────────────────── -->
-  <header class="board-header">
-    <span class="site-name">Danielle Ryba</span>
-    <span class="site-tagline">Architecture &times; Strategy &times; Stories</span>
-  </header>
 
   <!-- ── Pinned project cards ─────────────────────────────────────── -->
   <section class="board-grid" aria-label="Portfolio projects">
@@ -38,36 +34,35 @@
               .card-body > .card-title + .tag
 
       --rot on .card-rotating  →  used by @keyframes card-wobble
-      --row-offset on .pin-assembly → small vertical stagger per card
     -->
 
-    <!-- ── 01 · Intentional Classrooms — trace paper, sage tack ─── -->
+    <!-- ── 01 · REFFEN — lined paper, sage tack ─────────────────── -->
     <a class="pin-assembly"
-       href="projects/intentional-classrooms.html"
-       aria-label="Intentional Classrooms — Strategy 2025 New York"
+       href="#"
+       aria-label="REFFEN — Research 2023"
        style="margin-top: 8px;">
       <div class="card-rotating" style="--rot: -2.3deg;">
         <div class="thumbtack sage"></div>
-        <article class="project-card paper-trace">
+        <article class="project-card paper-lined">
           <div class="card-image">
             <img
               src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600&h=400&fit=crop&q=80"
-              alt="Intentional Classrooms"
+              alt="REFFEN"
               loading="eager"
             >
           </div>
           <div class="card-body">
-            <h3 class="card-title">Intentional Classrooms</h3>
-            <span class="tag">Strategy &bull; 2025 &bull; New York</span>
+            <h3 class="card-title">REFFEN</h3>
+            <span class="tag">Research &bull; 2023</span>
           </div>
         </article>
       </div>
     </a>
 
-    <!-- ── 02 · Industrial Memory — lined paper, rose tack ────────── -->
+    <!-- ── 02 · Edge and Boundary — lined paper, rose tack ────────── -->
     <a class="pin-assembly"
-       href="projects/industrial-memory.html"
-       aria-label="Industrial Memory — Adaptive Reuse 2024 Chicago"
+       href="#"
+       aria-label="Edge and Boundary — Research 2023"
        style="margin-top: -4px;">
       <div class="card-rotating" style="--rot: 1.7deg;">
         <div class="thumbtack rose"></div>
@@ -75,45 +70,45 @@
           <div class="card-image">
             <img
               src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop&q=80"
-              alt="Industrial Memory"
+              alt="Edge and Boundary"
               loading="eager"
             >
           </div>
           <div class="card-body">
-            <h3 class="card-title">Industrial Memory</h3>
-            <span class="tag">Adaptive Reuse &bull; 2024 &bull; Chicago</span>
+            <h3 class="card-title">Edge and Boundary</h3>
+            <span class="tag">Research &bull; 2023</span>
           </div>
         </article>
       </div>
     </a>
 
-    <!-- ── 03 · Democratic Space — plain paper, slate tack ────────── -->
+    <!-- ── 03 · Occupy Library — trace paper, slate tack ─────────── -->
     <a class="pin-assembly"
        href="#"
-       aria-label="Democratic Space — Public Strategy 2023 New York"
+       aria-label="Occupy Library — Architecture 2023"
        style="margin-top: 15px;">
       <div class="card-rotating" style="--rot: -0.8deg;">
         <div class="thumbtack slate"></div>
-        <article class="project-card paper-plain">
+        <article class="project-card paper-trace">
           <div class="card-image">
             <img
               src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?w=600&h=400&fit=crop&q=80"
-              alt="Democratic Space"
+              alt="Occupy Library"
               loading="lazy"
             >
           </div>
           <div class="card-body">
-            <h3 class="card-title">Democratic Space</h3>
-            <span class="tag">Public Strategy &bull; 2023 &bull; New York</span>
+            <h3 class="card-title">Occupy Library</h3>
+            <span class="tag">Architecture &bull; 2023</span>
           </div>
         </article>
       </div>
     </a>
 
-    <!-- ── 04 · Project 04 — trace paper, amber tack ─────────────── -->
+    <!-- ── 04 · Xplorascape — trace paper, amber tack ────────────── -->
     <a class="pin-assembly"
        href="#"
-       aria-label="Project 04"
+       aria-label="Xplorascape — Architecture 2022"
        style="margin-top: -10px;">
       <div class="card-rotating" style="--rot: 3.1deg;">
         <div class="thumbtack amber"></div>
@@ -121,137 +116,137 @@
           <div class="card-image">
             <img
               src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop&q=80"
-              alt="Project 04"
+              alt="Xplorascape"
               loading="lazy"
             >
           </div>
           <div class="card-body">
-            <h3 class="card-title">Project 04</h3>
-            <span class="tag">Research &bull; 2024 &bull; Boston</span>
+            <h3 class="card-title">Xplorascape</h3>
+            <span class="tag">Architecture &bull; 2022</span>
           </div>
         </article>
       </div>
     </a>
 
-    <!-- ── 05 · Project 05 — dot grid paper, mauve tack ─────────── -->
+    <!-- ── 05 · Sustainable Reverence — lined paper, mauve tack ──── -->
     <a class="pin-assembly"
        href="#"
-       aria-label="Project 05"
+       aria-label="Sustainable Reverence — Research 2024"
        style="margin-top: 5px;">
       <div class="card-rotating" style="--rot: -3.5deg;">
         <div class="thumbtack mauve"></div>
-        <article class="project-card paper-dotgrid">
-          <div class="card-image">
-            <img
-              src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=400&fit=crop&q=80"
-              alt="Project 05"
-              loading="lazy"
-            >
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Project 05</h3>
-            <span class="tag">Architecture &bull; 2023 &bull; Chicago</span>
-          </div>
-        </article>
-      </div>
-    </a>
-
-    <!-- ── 06 · Project 06 — plain paper, clay tack ──────────────── -->
-    <a class="pin-assembly"
-       href="#"
-       aria-label="Project 06"
-       style="margin-top: -12px;">
-      <div class="card-rotating" style="--rot: 2.2deg;">
-        <div class="thumbtack clay"></div>
-        <article class="project-card paper-plain">
-          <div class="card-image">
-            <img
-              src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=600&h=400&fit=crop&q=80"
-              alt="Project 06"
-              loading="lazy"
-            >
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Project 06</h3>
-            <span class="tag">Design &bull; 2022 &bull; New York</span>
-          </div>
-        </article>
-      </div>
-    </a>
-
-    <!-- ── 07 · Project 07 — trace paper, rose tack ──────────────── -->
-    <a class="pin-assembly"
-       href="#"
-       aria-label="Project 07"
-       style="margin-top: 18px;">
-      <div class="card-rotating" style="--rot: -1.5deg;">
-        <div class="thumbtack rose"></div>
-        <article class="project-card paper-trace">
-          <div class="card-image">
-            <img
-              src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&h=400&fit=crop&q=80"
-              alt="Project 07"
-              loading="lazy"
-            >
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Project 07</h3>
-            <span class="tag">Strategy &bull; 2024 &bull; Detroit</span>
-          </div>
-        </article>
-      </div>
-    </a>
-
-    <!-- ── 08 · Project 08 — lined paper, sage tack ───────────────── -->
-    <a class="pin-assembly"
-       href="#"
-       aria-label="Project 08"
-       style="margin-top: -6px;">
-      <div class="card-rotating" style="--rot: 0.9deg;">
-        <div class="thumbtack sage"></div>
         <article class="project-card paper-lined">
           <div class="card-image">
             <img
-              src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=600&h=400&fit=crop&q=80"
-              alt="Project 08"
+              src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=400&fit=crop&q=80"
+              alt="Sustainable Reverence"
               loading="lazy"
             >
           </div>
           <div class="card-body">
-            <h3 class="card-title">Project 08</h3>
-            <span class="tag">Planning &bull; 2023 &bull; Brooklyn</span>
+            <h3 class="card-title">Sustainable Reverence</h3>
+            <span class="tag">Research &bull; 2024</span>
           </div>
         </article>
       </div>
     </a>
 
-    <!-- ── 09 · Project 09 — plain paper, slate tack ─────────────── -->
+    <!-- ── 06 · Building Walkthrough — dot grid paper, clay tack ─── -->
     <a class="pin-assembly"
        href="#"
-       aria-label="Project 09"
+       aria-label="Building Walkthrough — Strategy 2024"
+       style="margin-top: -12px;">
+      <div class="card-rotating" style="--rot: 2.2deg;">
+        <div class="thumbtack clay"></div>
+        <article class="project-card paper-dotgrid">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=600&h=400&fit=crop&q=80"
+              alt="Building Walkthrough"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Building Walkthrough</h3>
+            <span class="tag">Strategy &bull; 2024</span>
+          </div>
+        </article>
+      </div>
+    </a>
+
+    <!-- ── 07 · Space Audit + Planning Tool — dot grid, rose tack ── -->
+    <a class="pin-assembly"
+       href="#"
+       aria-label="Space Audit + Planning Tool — Strategy 2024"
+       style="margin-top: 18px;">
+      <div class="card-rotating" style="--rot: -1.5deg;">
+        <div class="thumbtack rose"></div>
+        <article class="project-card paper-dotgrid">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&h=400&fit=crop&q=80"
+              alt="Space Audit + Planning Tool"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Space Audit + Planning Tool</h3>
+            <span class="tag">Strategy &bull; 2024</span>
+          </div>
+        </article>
+      </div>
+    </a>
+
+    <!-- ── 08 · Intentional Classrooms — dot grid, sage tack ────── -->
+    <a class="pin-assembly"
+       href="projects/intentional-classrooms.html"
+       aria-label="Intentional Classrooms — Strategy 2025"
+       style="margin-top: -6px;">
+      <div class="card-rotating" style="--rot: 0.9deg;">
+        <div class="thumbtack sage"></div>
+        <article class="project-card paper-dotgrid">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=600&h=400&fit=crop&q=80"
+              alt="Intentional Classrooms"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Intentional Classrooms</h3>
+            <span class="tag">Strategy &bull; 2025</span>
+          </div>
+        </article>
+      </div>
+    </a>
+
+    <!-- ── 09 · Intentional Classrooms Pt. II — dot grid, slate ─── -->
+    <a class="pin-assembly"
+       href="#"
+       aria-label="Intentional Classrooms Pt. II — Strategy 2025"
        style="margin-top: 10px;">
       <div class="card-rotating" style="--rot: 3.8deg;">
         <div class="thumbtack slate"></div>
-        <article class="project-card paper-plain">
+        <article class="project-card paper-dotgrid">
           <div class="card-image">
             <img
               src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop&top&q=80"
-              alt="Project 09"
+              alt="Intentional Classrooms Pt. II"
               loading="lazy"
             >
           </div>
           <div class="card-body">
-            <h3 class="card-title">Project 09</h3>
-            <span class="tag">Adaptive Reuse &bull; 2022 &bull; Chicago</span>
+            <h3 class="card-title">Intentional Classrooms Pt. II</h3>
+            <span class="tag">Strategy &bull; 2025</span>
           </div>
         </article>
       </div>
     </a>
 
-    <!-- ── 10 · Project 10 — trace paper, amber tack ─────────────── -->
+    <!-- ── 10 · Hockney Isovists — trace paper, amber tack ───────── -->
     <a class="pin-assembly"
        href="#"
-       aria-label="Project 10"
+       aria-label="Hockney Isovists — Architecture 2024"
        style="margin-top: -8px;">
       <div class="card-rotating" style="--rot: -2.8deg;">
         <div class="thumbtack amber"></div>
@@ -259,45 +254,45 @@
           <div class="card-image">
             <img
               src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?w=600&h=400&fit=crop&bottom&q=80"
-              alt="Project 10"
+              alt="Hockney Isovists"
               loading="lazy"
             >
           </div>
           <div class="card-body">
-            <h3 class="card-title">Project 10</h3>
-            <span class="tag">Architecture &bull; 2025 &bull; New York</span>
+            <h3 class="card-title">Hockney Isovists</h3>
+            <span class="tag">Architecture &bull; 2024</span>
           </div>
         </article>
       </div>
     </a>
 
-    <!-- ── 11 · Project 11 — dot grid paper, mauve tack ─────────── -->
+    <!-- ── 11 · Flower Scans — trace paper, mauve tack ───────────── -->
     <a class="pin-assembly"
        href="#"
-       aria-label="Project 11"
+       aria-label="Flower Scans — Architecture 2024"
        style="margin-top: 20px;">
       <div class="card-rotating" style="--rot: 1.2deg;">
         <div class="thumbtack mauve"></div>
-        <article class="project-card paper-dotgrid">
+        <article class="project-card paper-trace">
           <div class="card-image">
             <img
               src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=400&fit=crop&right&q=80"
-              alt="Project 11"
+              alt="Flower Scans"
               loading="lazy"
             >
           </div>
           <div class="card-body">
-            <h3 class="card-title">Project 11</h3>
-            <span class="tag">Design &bull; 2023 &bull; Boston</span>
+            <h3 class="card-title">Flower Scans</h3>
+            <span class="tag">Architecture &bull; 2024</span>
           </div>
         </article>
       </div>
     </a>
 
-    <!-- ── 12 · Project 12 — plain paper, clay tack ──────────────── -->
+    <!-- ── 12 · Marketing & Graphics — plain paper, clay tack ─────── -->
     <a class="pin-assembly"
        href="#"
-       aria-label="Project 12"
+       aria-label="Marketing & Graphics — Writing 2024"
        style="margin-top: -14px;">
       <div class="card-rotating" style="--rot: -4.0deg;">
         <div class="thumbtack clay"></div>
@@ -305,13 +300,13 @@
           <div class="card-image">
             <img
               src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=600&h=400&fit=crop&left&q=80"
-              alt="Project 12"
+              alt="Marketing & Graphics"
               loading="lazy"
             >
           </div>
           <div class="card-body">
-            <h3 class="card-title">Project 12</h3>
-            <span class="tag">Research &bull; 2022 &bull; Chicago</span>
+            <h3 class="card-title">Marketing &amp; Graphics</h3>
+            <span class="tag">Writing &bull; 2024</span>
           </div>
         </article>
       </div>
